@@ -1,5 +1,7 @@
 # CAD Part Inspector — is every CAD part present in the real photo?
 
+[![CI](https://github.com/Raghava00001/cad-part-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/Raghava00001/cad-part-inspector/actions/workflows/ci.yml)
+
 Take-home assignment for the **VizExperts AI Developer Intern** role, by CH. A S V Raghavendra Rao.
 
 Given a CAD render (`FG_00.png`), its part-ID mask (`Mask_00_00.bmp`), a JSON mapping part names to
@@ -121,7 +123,8 @@ With `make`: `make run`, `make test`, `make lint`, `make eval`, `make claims`.
 
 Docker (CPU): `docker build -t cad-part-inspector .`, then
 `docker run --rm -v "${PWD}/results:/app/results" cad-part-inspector`.
-*Docker was not installed on the development machine, so this Dockerfile has not been built yet.*
+*The image is built and run in CI on every push (`.github/workflows/ci.yml`): the container must find
+both missing TestCase2 bolts, and a bad input must exit with code 2.*
 
 **Outputs per photo** (`results/<case>/`):
 
@@ -244,7 +247,6 @@ No part that is present was ever called ABSENT, on either set: errors are misses
 * **Present ≠ correctly placed.** A moved bolt is PRESENT; the offset is reported but not judged
   (that is Problem 2, see the position table above and `docs/ARCHITECTURE.md`).
 * **Speed:** about 9 s per 12 MP photo on CPU, which is fine for inspection but not for video.
-* **Docker image not built** (no Docker on the development machine).
 
 ## 6. Next steps
 
