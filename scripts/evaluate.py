@@ -255,6 +255,7 @@ def score(res: ImageResult, absent: set[str], ignore: set[str]) -> list[dict]:
                 "gt": ABSENT if p.region.name in absent else PRESENT,
                 "pred": p.decision.status,
                 "confidence": p.decision.confidence,
+                "placement": None if p.placement is None else p.placement.status,
             }
         )
     return rows
@@ -286,6 +287,22 @@ def metrics(rows: list[dict]) -> dict:
         "absent_caught_or_flagged": r3((tp + conf[ABSENT][UNCERTAIN]) / n_abs if n_abs else None),
         "missed_absent_called_present": fn_p,
         "false_alarms_present_called_absent": fp,
+    }
+
+
+def placement_metrics(rows: list[dict]) -> dict:
+    """Problem 2 prototype. Nothing is displaced in the synthetic sets (whole-image warps
+    move every part together), so any MISPLACED / WRONG_SIZE there is a false flag."""
+    checked = [r for r in rows if r.get("placement") is not None]
+    counts: dict[str, int] = {}
+    for r in checked:
+        counts[r["placement"]] = counts.get(r["placement"], 0) + 1
+    flags = counts.get("MISPLACED", 0) + counts.get("WRONG_SIZE", 0)
+    return {
+        "parts_checked": len(checked),
+        "status_counts": dict(sorted(counts.items())),
+        "flagged_misplaced_or_wrong_size": flags,
+        "flag_rate": round(flags / len(checked), 4) if checked else None,
     }
 
 
@@ -429,6 +446,7 @@ def main() -> int:
         if rows:
             out[set_name] = metrics(rows)
             out[set_name]["images"] = sum(1 for run in runs if run["set"] == set_name)
+            out[set_name]["placement"] = placement_metrics(rows)
     for set_name in ("synthetic", "synthetic_v2"):
         per_variant: dict[str, list[dict]] = {}
         for run in runs:
@@ -448,6 +466,13 @@ def main() -> int:
         "max": round(float(np.max(times)), 2),
         "n": len(times),
     }
+    out["placement_flags_real"] = [
+        {"case": run["case"], "image": run["image"], "part": r["part"], "placement": r["placement"]}
+        for run in runs
+        if run["set"] == "real"
+        for r in run["rows"]
+        if r.get("placement") not in (None, "OK")
+    ]
     out["failures"] = failures
     out["runs"] = runs
     (a.out / "metrics.json").write_text(json.dumps(out, indent=2), encoding="utf-8")

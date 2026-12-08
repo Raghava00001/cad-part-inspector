@@ -15,6 +15,7 @@ from .features import FeatureExtractor, PartFeatures
 from .io import CaseInputs, InputError, read_image, stencil_from_mask
 from .mask import PartRegion, extract_parts, unknown_stencil_values
 from .peers import peer_ratios
+from .placement import Placement, PlacementConfig, assess_placement, load_placement_config
 
 
 @dataclass
@@ -23,6 +24,7 @@ class PartResult:
     features: PartFeatures
     decision: Decision
     peer_ratio: float | None = None
+    placement: Placement | None = None  # Problem 2 prototype (PRESENT, compact parts only)
 
     def as_dict(self) -> dict:
         d = self.decision
@@ -42,6 +44,7 @@ class PartResult:
             "offset_px": [round(f.dx, 1), round(f.dy, 1)],
             "offset_rel": round(float(np.hypot(f.dx, f.dy)) / max(f.size_px, 1.0), 3),
             "features": f.as_dict(),
+            "placement": None if self.placement is None else self.placement.as_dict(),
         }
 
 
@@ -54,6 +57,7 @@ class ImageResult:
     runtime_s: float
     warnings: list[str] = field(default_factory=list)
     real_image: np.ndarray | None = field(default=None, repr=False)  # photo at CAD size (for drawing)
+    placement_note: str = ""
 
     def counts(self) -> dict[str, int]:
         c = {PRESENT: 0, ABSENT: 0, UNCERTAIN: 0}
@@ -76,7 +80,18 @@ class ImageResult:
             "not_visible_in_cad_view": self.not_visible,
             "runtime_s": round(self.runtime_s, 2),
             "warnings": self.warnings,
+            "placement_check": {
+                "note": self.placement_note,
+                "counts": self.placement_counts(),
+            },
         }
+
+    def placement_counts(self) -> dict[str, int]:
+        c: dict[str, int] = {}
+        for p in self.parts:
+            if p.placement is not None:
+                c[p.placement.status] = c.get(p.placement.status, 0) + 1
+        return c
 
 
 class CaseModel:
@@ -106,9 +121,13 @@ class CaseModel:
             self.warnings.append(f"Mask contains stencil values not listed in the JSON: {unknown}")
         k = max(3, self.stencil.shape[0] // 60) | 1
         self.roi = cv2.dilate((self.stencil > 0).astype(np.uint8), np.ones((k, k), np.uint8))
+        # Problem 2 prototype: tolerances from placement.json next to the mask (optional)
+        self.placement_cfg: PlacementConfig = load_placement_config(inputs.mask_path.parent, self.visible)
 
 
-def analyse_image(model: CaseModel, real_path: Path, thresholds: Thresholds = DEFAULT) -> ImageResult:
+def analyse_image(
+    model: CaseModel, real_path: Path, thresholds: Thresholds = DEFAULT, check_placement: bool = True
+) -> ImageResult:
     t0 = time.perf_counter()
     warnings = list(model.warnings)
     real = read_image(real_path, "Real photo", grayscale_ok=False)
@@ -150,4 +169,14 @@ def analyse_image(model: CaseModel, real_path: Path, thresholds: Thresholds = DE
         PartResult(r, f, decide(f, pr, thresholds, weak, unregistered, fx.grey), pr)
         for r, f, pr in zip(model.visible, feats, ratios, strict=False)
     ]
-    return ImageResult(real_path, align, parts, model.hidden, time.perf_counter() - t0, warnings, real)
+    note = "not run"
+    if check_placement and not unregistered:
+        cfg = model.placement_cfg
+        placements = assess_placement(fx, model.visible, feats, [p.decision.status for p in parts], cfg)
+        for p, pl in zip(parts, placements, strict=True):
+            p.placement = pl
+        note = (
+            f"prototype; {cfg.scale_note}; position tol {cfg.pos_ok:g}/{cfg.pos_bad:g} {cfg.unit}, "
+            f"size tol {cfg.size_ok:.0%}/{cfg.size_bad:.0%}"
+        )
+    return ImageResult(real_path, align, parts, model.hidden, time.perf_counter() - t0, warnings, real, note)

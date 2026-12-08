@@ -38,8 +38,15 @@ def make_cad() -> tuple[np.ndarray, np.ndarray]:
 
 
 def make_photo(
-    missing: tuple[int, ...] = (), holes: tuple[int, ...] = (), spin: float = 12.0, seed: int = 0
+    missing: tuple[int, ...] = (),
+    holes: tuple[int, ...] = (),
+    spin: float = 12.0,
+    seed: int = 0,
+    moved: dict[int, tuple[int, int]] | None = None,
+    scaled: dict[int, float] | None = None,
 ) -> np.ndarray:
+    """``moved``: bolt stencil -> extra (dx, dy) px; ``scaled``: bolt stencil -> size factor."""
+    moved, scaled = moved or {}, scaled or {}
     rs = np.random.RandomState(seed)
     img = rs.randint(150, 230, (H // 8, W // 8, 3)).astype(np.uint8)
     img = cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)  # blotchy background
@@ -47,18 +54,19 @@ def make_photo(
     cv2.rectangle(img, (100 + dx, 80 + dy), (540 + dx, 420 + dy), (105, 108, 110), -1)
     img = np.clip(img.astype(np.int16) + rs.randint(-6, 7, img.shape), 0, 255).astype(np.uint8)
     for i, (v, (x, y)) in enumerate(BOLTS.items()):
-        c = (x + dx, y + dy)
+        mx, my = moved.get(v, (0, 0))
+        c = (x + dx + mx, y + dy + my)
         if v in missing:
             continue
         if v in holes:
             cv2.circle(img, c, int(R_HEX * 0.55), (55, 55, 58), -1)
             cv2.circle(img, c, int(R_HEX * 0.55), (35, 35, 35), 2)
             continue
-        poly = hexagon(c, R_HEX * 1.03, spin + 7 * i)
+        poly = hexagon(c, R_HEX * 1.03 * scaled.get(v, 1.0), spin + 7 * i)
         cv2.fillPoly(img, [poly + 3], (60, 60, 60))  # shadow
         cv2.fillPoly(img, [poly], (200, 202, 205))
         cv2.polylines(img, [poly], True, (150, 150, 155), 2)
-        cv2.circle(img, c, int(R_HEX * 0.75), (175, 176, 180), 1)
+        cv2.circle(img, c, int(R_HEX * 0.75 * scaled.get(v, 1.0)), (175, 176, 180), 1)
     return cv2.GaussianBlur(img, (3, 3), 0)
 
 
