@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: lint, tests, claims check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: ruff
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: pytest
+        run: python -m pytest -q
+      - name: claims check (README numbers == results/metrics.json)
+        run: python scripts/check_claims.py
+
+  docker:
+    name: docker build + run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: docker build -t cad-part-inspector .
+      - name: run on TestCase2
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/out:/app/out" cad-part-inspector --case data/testcase2 --out out/testcase2
+          test -f out/testcase2/BG_00_report.png
+          python3 -c "import json; d=json.load(open('out/testcase2/BG_00_result.json')); s={p['name']: p['status'] for p in d['parts']}; print(s); assert s['Bolts_M8_1']=='ABSENT' and s['Bolts_M8_2']=='ABSENT'"
+      - name: input error exits with code 2
+        run: |
+          set +e
+          docker run --rm cad-part-inspector --case data/does_not_exist
+          code=$?
+          echo "exit code $code"
+          test "$code" -eq 2
