@@ -1,0 +1,20 @@
+{
+  "_doc": "Ground truth for the provided photos, made by visual inspection (reasoning in docs/LABELLING.md). Every part visible in the CAD mask is 'present' unless listed under 'absent'. 'ignore' = excluded from metrics.",
+  "cases": {
+    "main": {
+      "BG_00.png": {"absent": ["hex nut style 1 gradeab_iso-7_BRep_1.003"], "ignore": []},
+      "BG_00_TestImage.png": {
+        "absent": ["large_washer_1", "hex nut style 1 gradeab_iso-7_BRep_1.021", "hex nut style 1 gradeab_iso-7_BRep_1.003"],
+        "ignore": []
+      },
+      "BG_00_TestImage2.png": {"absent": ["hex nut style 1 gradeab_iso-7_BRep_1.003"], "ignore": []},
+      "BG_00_TestImage3.png": {
+        "absent": ["hex nut style 1 gradeab_iso-7_BRep_1.017", "hex nut style 1 gradeab_iso-7_BRep_1.003"],
+        "ignore": []
+      }
+    },
+    "testcase2": {
+      "BG_00.png": {"absent": ["Bolts_M8_2", "Bolts_M8_1"], "ignore": []}
+    }
+  }
+}
