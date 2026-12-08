@@ -34,8 +34,14 @@ def type_key(name: str) -> str:
 
 
 def hist_distance(a: np.ndarray, b: np.ndarray) -> float:
-    """1 - Bhattacharyya coefficient of two L1-normalised histograms, in [0, 1]."""
-    return float(np.clip(1.0 - np.sum(np.sqrt(np.clip(a, 0, None) * np.clip(b, 0, None))), 0.0, 1.0))
+    """1 - Bhattacharyya coefficient of two histograms (normalised here), in [0, 1].
+    Two empty histograms are identical (0); one empty vs one non-empty is maximal (1)."""
+    a = np.clip(a, 0, None).astype(np.float64)
+    b = np.clip(b, 0, None).astype(np.float64)
+    sa, sb = a.sum(), b.sum()
+    if sa <= 0 or sb <= 0:
+        return 0.0 if sa == sb else 1.0
+    return float(np.clip(1.0 - np.sum(np.sqrt((a / sa) * (b / sb))), 0.0, 1.0))
 
 
 def descriptor_distance(a: np.ndarray, b: np.ndarray) -> float:
