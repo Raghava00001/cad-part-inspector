@@ -11,7 +11,7 @@ from partcheck.decide import ABSENT, PRESENT, UNCERTAIN, decide
 from partcheck.features import DESC_LEN, PartFeatures
 from partcheck.io import PartSpec
 from partcheck.mask import extract_parts, unknown_stencil_values
-from partcheck.peers import descriptor_distance, peer_ratios, type_key
+from partcheck.peers import descriptor_distance, hist_distance, peer_ratios, type_key
 
 
 # ---------------------------------------------------------------- mask
@@ -66,6 +66,28 @@ def test_peer_needs_three_similar_sized_members() -> None:
     descs = [_desc(3)] * 3
     assert peer_ratios(["b_1", "b_2", "c_1"], [100] * 3, [0.9] * 3, descs) == [None] * 3
     assert peer_ratios(["b_1", "b_2", "b_3"], [100, 100, 1000], [0.9] * 3, descs) == [None] * 3
+
+
+def test_descriptor_chroma_is_stable_under_noise(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Upgrade 2 regression: grey metal sits at a*/b* ~ 128, exactly on a chroma-bin edge, so
+    sensor noise flipped pixels between bins at random. With the median filter before the
+    descriptor, the chroma block of a noisy grey surface stays at least 2x closer to the
+    clean one than without it (measured: 0.22 vs 0.50)."""
+    import partcheck.features as F
+
+    clean = np.zeros((400, 400, 3), np.uint8)
+    clean[:] = (126, 128, 131)  # neutral grey with a faint warm tint
+    noisy = np.clip(clean + np.random.RandomState(0).normal(0, 12, clean.shape), 0, 255).astype(np.uint8)
+    m = np.ones((400, 400), bool)
+    a, b = F.DESC_BLOCKS[0], F.DESC_BLOCKS[0] + F.DESC_BLOCKS[1]  # chroma block
+
+    def chroma_change(median: int) -> float:
+        monkeypatch.setattr(F, "DESC_MEDIAN", median)
+        d0 = F.FeatureExtractor(clean, clean)._appearance(m)
+        d1 = F.FeatureExtractor(clean, noisy)._appearance(m)
+        return hist_distance(d0[a:b], d1[a:b])
+
+    assert chroma_change(5) < 0.5 * chroma_change(1)
 
 
 def test_descriptor_distance_bounds() -> None:

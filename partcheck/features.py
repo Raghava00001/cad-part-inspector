@@ -27,6 +27,7 @@ import numpy as np
 from .mask import PartRegion
 
 WORK_LONG_SIDE = 1600
+DESC_MEDIAN = 5  # median-filter size (work-scale px) for the appearance descriptor
 DESC_BLOCKS = (16, 16, 8, 8)  # grey hist, a*b* hist, gradient hist, radial profile
 DESC_LEN = sum(DESC_BLOCKS)
 
@@ -89,6 +90,10 @@ class FeatureExtractor:
         self.cad_p99 = _p99(self.cad)
         self.real_or = _orient_field(self.real, _p99(self.real))
         self.real_lab = self._lab(real_aligned)
+        # appearance descriptor images, median-filtered: sensor noise and JPEG blocks
+        # otherwise flip grey pixels across the a*/b* = 128 bin edge at random
+        self.desc_grey = cv2.medianBlur(np.clip(self.real, 0, 255).astype(np.uint8), DESC_MEDIAN)
+        self.desc_lab = cv2.medianBlur(self.real_lab, DESC_MEDIAN)
         # a grey-scale photo has (almost) no chroma variation
         self.grey = float(self.real_lab[..., 1].std() + self.real_lab[..., 2].std()) < 2.0
         gx = cv2.Sobel(self.real, cv2.CV_32F, 1, 0, ksize=3)
@@ -150,9 +155,9 @@ class FeatureExtractor:
         if m.sum() < 10:
             return np.zeros(DESC_LEN, np.float32)
         ys, xs = np.nonzero(m)
-        grey = np.clip(self.real[ys, xs], 0, 255)
+        grey = self.desc_grey[ys, xs].astype(np.float32)
         h_l = np.histogram(grey, bins=16, range=(0, 256))[0].astype(np.float32)
-        ab = self.real_lab[ys, xs, 1:].astype(np.float32)
+        ab = self.desc_lab[ys, xs, 1:].astype(np.float32)
         h_ab = np.histogram2d(ab[:, 0], ab[:, 1], bins=4, range=((0, 256), (0, 256)))[0].ravel().astype(np.float32)
         gm = self.real_grad[ys, xs]
         h_g = np.histogram(np.clip(gm, 0, 0.999), bins=8, range=(0, 1))[0].astype(np.float32)

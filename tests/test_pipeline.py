@@ -35,6 +35,22 @@ def test_empty_hole_is_absent(tmp_path: Path) -> None:
     assert st["bolt_3"] == ABSENT and st["bolt_1"] == PRESENT
 
 
+@pytest.mark.parametrize("kind", ["noise", "jpeg"])
+def test_empty_hole_not_present_under_noise_or_jpeg(tmp_path: Path, kind: str) -> None:
+    """Upgrade 2 robustness check (end to end): a hole stays not-PRESENT under noise / JPEG.
+    (The synthetic hole is very distinct, so this also passed before the fix; the mechanism
+    itself is pinned by test_units.test_descriptor_chroma_is_stable_under_noise.)"""
+    photo = make_photo(holes=(4,))
+    if kind == "noise":
+        rs = np.random.RandomState(3)
+        photo = np.clip(photo + rs.normal(0, 12, photo.shape), 0, 255).astype(np.uint8)
+    else:
+        photo = cv2.imdecode(cv2.imencode(".jpg", photo, [cv2.IMWRITE_JPEG_QUALITY, 25])[1], cv2.IMREAD_COLOR)
+    st = status(run_synth(tmp_path, photo=photo))
+    assert st["bolt_3"] != PRESENT
+    assert st["bolt_1"] == PRESENT
+
+
 def test_rotated_part_still_present(tmp_path: Path) -> None:
     """Bolt heads spun by 25-46 deg relative to the CAD must still be found."""
     st = status(run_synth(tmp_path, spin=25.0))
