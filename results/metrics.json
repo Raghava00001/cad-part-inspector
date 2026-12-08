@@ -1,0 +1,6115 @@
+{
+  "generated_by": "scripts/evaluate.py",
+  "total_wall_s": 654.1,
+  "real": {
+    "parts": 64,
+    "gt_absent": 9,
+    "confusion_gt_x_pred": {
+      "PRESENT": {
+        "PRESENT": 55,
+        "ABSENT": 0,
+        "UNCERTAIN": 0
+      },
+      "ABSENT": {
+        "PRESENT": 0,
+        "ABSENT": 9,
+        "UNCERTAIN": 0
+      }
+    },
+    "coverage": 1.0,
+    "accuracy_on_decided": 1.0,
+    "absent_precision": 1.0,
+    "absent_recall": 1.0,
+    "absent_caught_or_flagged": 1.0,
+    "missed_absent_called_present": 0,
+    "false_alarms_present_called_absent": 0,
+    "images": 5
+  },
+  "synthetic": {
+    "parts": 768,
+    "gt_absent": 121,
+    "confusion_gt_x_pred": {
+      "PRESENT": {
+        "PRESENT": 644,
+        "ABSENT": 0,
+        "UNCERTAIN": 3
+      },
+      "ABSENT": {
+        "PRESENT": 10,
+        "ABSENT": 108,
+        "UNCERTAIN": 3
+      }
+    },
+    "coverage": 0.992,
+    "accuracy_on_decided": 0.987,
+    "absent_precision": 1.0,
+    "absent_recall": 0.893,
+    "absent_caught_or_flagged": 0.917,
+    "missed_absent_called_present": 10,
+    "false_alarms_present_called_absent": 0,
+    "images": 60
+  },
+  "synthetic_by_variant": {
+    "background_clutter": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 9,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 1.0,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    },
+    "blur_sigma3": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 54,
+          "ABSENT": 0,
+          "UNCERTAIN": 1
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 9,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 0.984,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 1.0,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    },
+    "bright_gamma0.55": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 54,
+          "ABSENT": 0,
+          "UNCERTAIN": 1
+        },
+        "ABSENT": {
+          "PRESENT": 1,
+          "ABSENT": 8,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 0.984,
+      "accuracy_on_decided": 0.984,
+      "absent_precision": 1.0,
+      "absent_recall": 0.889,
+      "absent_caught_or_flagged": 0.889,
+      "missed_absent_called_present": 1,
+      "false_alarms_present_called_absent": 0
+    },
+    "dark_gamma1.8": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 8,
+          "UNCERTAIN": 1
+        }
+      },
+      "coverage": 0.984,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 0.889,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    },
+    "greyscale": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 1,
+          "ABSENT": 7,
+          "UNCERTAIN": 1
+        }
+      },
+      "coverage": 0.984,
+      "accuracy_on_decided": 0.984,
+      "absent_precision": 1.0,
+      "absent_recall": 0.778,
+      "absent_caught_or_flagged": 0.889,
+      "missed_absent_called_present": 1,
+      "false_alarms_present_called_absent": 0
+    },
+    "jpeg_q25": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 54,
+          "ABSENT": 0,
+          "UNCERTAIN": 1
+        },
+        "ABSENT": {
+          "PRESENT": 3,
+          "ABSENT": 6,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 0.984,
+      "accuracy_on_decided": 0.952,
+      "absent_precision": 1.0,
+      "absent_recall": 0.667,
+      "absent_caught_or_flagged": 0.667,
+      "missed_absent_called_present": 3,
+      "false_alarms_present_called_absent": 0
+    },
+    "noise_sigma12": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 3,
+          "ABSENT": 6,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_on_decided": 0.953,
+      "absent_precision": 1.0,
+      "absent_recall": 0.667,
+      "absent_caught_or_flagged": 0.667,
+      "missed_absent_called_present": 3,
+      "false_alarms_present_called_absent": 0
+    },
+    "part_removed_inpainting": {
+      "parts": 128,
+      "gt_absent": 31,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 97,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 2,
+          "ABSENT": 28,
+          "UNCERTAIN": 1
+        }
+      },
+      "coverage": 0.992,
+      "accuracy_on_decided": 0.984,
+      "absent_precision": 1.0,
+      "absent_recall": 0.903,
+      "absent_caught_or_flagged": 0.935,
+      "missed_absent_called_present": 2,
+      "false_alarms_present_called_absent": 0
+    },
+    "rotate3_scale0.95": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 9,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 1.0,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    },
+    "shift_60_-40px": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 9,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 1.0,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    },
+    "uneven_light": {
+      "parts": 64,
+      "gt_absent": 9,
+      "confusion_gt_x_pred": {
+        "PRESENT": {
+          "PRESENT": 55,
+          "ABSENT": 0,
+          "UNCERTAIN": 0
+        },
+        "ABSENT": {
+          "PRESENT": 0,
+          "ABSENT": 9,
+          "UNCERTAIN": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_on_decided": 1.0,
+      "absent_precision": 1.0,
+      "absent_recall": 1.0,
+      "absent_caught_or_flagged": 1.0,
+      "missed_absent_called_present": 0,
+      "false_alarms_present_called_absent": 0
+    }
+  },
+  "runtime_per_image_s": {
+    "mean": 9.38,
+    "median": 9.51,
+    "max": 17.52,
+    "n": 65
+  },
+  "failures": [
+    {
+      "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "gt": "ABSENT",
+      "pred": "UNCERTAIN",
+      "confidence": 0.0,
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "kind": "missing part flagged UNCERTAIN",
+      "crop": "failures/synthetic_main_BG_00_TestImage3_dark_gamma1.8_hex_nut_style_1_gradeab_iso-7_BRep_1.017.jpg"
+    },
+    {
+      "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.609,
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_main_BG_00_TestImage3_bright_gamma0.55_hex_nut_style_1_gradeab_iso-7_BRep_1.017.jpg"
+    },
+    {
+      "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.592,
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_main_BG_00_TestImage3_noise_sigma12_hex_nut_style_1_gradeab_iso-7_BRep_1.017.jpg"
+    },
+    {
+      "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.604,
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_main_BG_00_TestImage3_jpeg_q25_hex_nut_style_1_gradeab_iso-7_BRep_1.017.jpg"
+    },
+    {
+      "part": "Bolts_M8_2",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.843,
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_noise_sigma12_Bolts_M8_2.jpg"
+    },
+    {
+      "part": "Bolts_M8_1",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.649,
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_noise_sigma12_Bolts_M8_1.jpg"
+    },
+    {
+      "part": "Bolts_M8_2",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.874,
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_jpeg_q25_Bolts_M8_2.jpg"
+    },
+    {
+      "part": "Bolts_M8_1",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.652,
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_jpeg_q25_Bolts_M8_1.jpg"
+    },
+    {
+      "part": "Bolts_M8_2",
+      "gt": "ABSENT",
+      "pred": "UNCERTAIN",
+      "confidence": 0.0,
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "missing part flagged UNCERTAIN",
+      "crop": "failures/synthetic_testcase2_BG_00_greyscale_Bolts_M8_2.jpg"
+    },
+    {
+      "part": "Bolts_M8_1",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.539,
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_greyscale_Bolts_M8_1.jpg"
+    },
+    {
+      "part": "Bolts_M10_5",
+      "gt": "ABSENT",
+      "pred": "UNCERTAIN",
+      "confidence": 0.0,
+      "set": "synthetic",
+      "variant": "removed_Bolts_M10_5",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "missing part flagged UNCERTAIN",
+      "crop": "failures/synthetic_testcase2_BG_00_removed_Bolts_M10_5_Bolts_M10_5.jpg"
+    },
+    {
+      "part": "Bolts_M8_2",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.988,
+      "set": "synthetic",
+      "variant": "removed_Bolts_M8_4",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_removed_Bolts_M8_4_Bolts_M8_2.jpg"
+    },
+    {
+      "part": "Bolts_M8_1",
+      "gt": "ABSENT",
+      "pred": "PRESENT",
+      "confidence": 0.851,
+      "set": "synthetic",
+      "variant": "removed_Bolts_M8_4",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "kind": "wrong call",
+      "crop": "failures/synthetic_testcase2_BG_00_removed_Bolts_M8_4_Bolts_M8_1.jpg"
+    }
+  ],
+  "runs": [
+    {
+      "set": "real",
+      "variant": "original",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 8.65,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.633
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.875
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.903
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.942
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.627
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.989
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.824
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.965
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.889
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 7.28,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.573
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.892
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.882
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.901
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.659
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.953
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.806
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.951
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.854
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.829
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 10.54,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.665
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.865
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.994
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.907
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.962
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.611
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.998
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.812
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.902
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.887
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "uneven_light",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 8.76,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.63
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.895
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.949
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.626
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.819
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.969
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.879
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "blur_sigma3",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 9.52,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.691
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.807
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.857
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.553
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.91
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.804
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.987
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.879
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 9.44,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.619
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.851
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.967
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.845
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.932
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.563
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.95
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.756
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.943
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.971
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.853
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.839
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 10.15,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.625
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.909
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.924
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.617
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.985
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.829
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.988
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.996
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.882
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "rotate3_scale0.95",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 10.81,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.625
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.866
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.9
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.951
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.653
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.979
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.813
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.976
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.875
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.887
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "shift_60_-40px",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 10.82,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.665
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.869
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.903
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.942
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.633
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.829
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.972
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.88
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.899
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 8.86,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.633
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.877
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.904
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.943
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.626
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.983
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.825
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.965
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.886
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "background_clutter",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 11.9,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.63
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.881
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.903
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.943
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.627
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.987
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.826
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.964
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.9
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.881
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 9.51,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.6
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.87
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.904
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.941
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.627
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.821
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.962
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.88
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_large_washer_5",
+      "case": "main",
+      "image": "BG_00.png",
+      "runtime_s": 12.01,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.614
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.904
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.941
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.625
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.993
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.823
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.965
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.554
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        }
+      ]
+    },
+    {
+      "set": "real",
+      "variant": "original",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 11.15,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.593
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.917
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.645
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.986
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.821
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.862
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 9.62,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.533
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.886
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.887
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.675
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.955
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.803
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.872
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.813
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 12.09,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.627
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.852
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.995
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.906
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.641
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.996
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.803
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.882
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.885
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "uneven_light",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 8.8,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.587
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.892
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.656
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.801
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.866
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.886
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "blur_sigma3",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 12.02,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.647
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.804
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.561
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.913
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.795
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.985
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.864
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 11.28,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.581
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.865
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.973
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.843
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.587
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.941
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.752
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.98
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.854
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 9.82,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.585
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.855
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.973
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.911
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.639
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.984
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.82
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.994
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.872
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.852
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "rotate3_scale0.95",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 13.4,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.589
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.907
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.659
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.984
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.83
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.888
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "shift_60_-40px",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 14.24,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.605
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.869
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.915
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.665
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.995
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.827
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.907
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 11.14,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.595
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.917
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.657
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.979
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.82
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.872
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "background_clutter",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 8.98,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.594
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.875
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.917
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.641
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.976
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.821
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.889
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.874
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 14.02,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.557
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.874
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.918
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.643
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.82
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_large_washer_5",
+      "case": "main",
+      "image": "BG_00_TestImage.png",
+      "runtime_s": 12.53,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.709
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.647
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.81
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.62
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.897
+        }
+      ]
+    },
+    {
+      "set": "real",
+      "variant": "original",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 17.52,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.608
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.911
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.647
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.645
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.981
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.822
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.74
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.867
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 13.34,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.546
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.89
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.65
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.656
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.959
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.798
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.754
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.827
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 13.36,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.644
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.862
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.997
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.91
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.671
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.643
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.99
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.808
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.725
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.893
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.885
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "uneven_light",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 12.02,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.601
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.894
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.657
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.643
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.995
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.805
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.721
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.861
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "blur_sigma3",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 12.25,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.664
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.8
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.698
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.555
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.906
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.793
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.783
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.986
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.861
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 10.9,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.595
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.859
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.968
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.843
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.639
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.596
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.931
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.751
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.744
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.97
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.831
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 10.21,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.599
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.857
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.972
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.911
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.663
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.634
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.82
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.72
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.99
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.877
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.856
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "rotate3_scale0.95",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 12.57,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.603
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.907
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.646
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.661
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.827
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.739
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.877
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.877
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "shift_60_-40px",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 9.01,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.599
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.917
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.662
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.664
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.812
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.728
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.877
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.89
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 9.51,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.607
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.905
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.645
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.648
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.813
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.741
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.863
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "background_clutter",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 8.08,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.606
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.879
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.908
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.647
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.644
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.978
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.819
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.737
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 9.9,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.574
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.868
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.918
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.654
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.651
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.823
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.733
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.865
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.875
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_large_washer_5",
+      "case": "main",
+      "image": "BG_00_TestImage2.png",
+      "runtime_s": 6.5,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.624
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.9
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.641
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.649
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.983
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.816
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.743
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.581
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.871
+        }
+      ]
+    },
+    {
+      "set": "real",
+      "variant": "original",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 10.05,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.636
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.862
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.772
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.905
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.946
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.62
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.986
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.825
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.965
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.882
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.884
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.52,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.58
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.885
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.759
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.879
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.904
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.664
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.954
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.806
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.948
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.806
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 11.1,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.671
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.866
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.775
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.916
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.963
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.611
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.819
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.979
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.609
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.904
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.891
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "uneven_light",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.45,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.634
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.873
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.75
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.893
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.95
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.622
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.998
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.816
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.971
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 0.569
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.887
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.882
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "blur_sigma3",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.59,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.694
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.799
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.775
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.858
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.558
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.91
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.801
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.999
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.79,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.618
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.859
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.692
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.844
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.931
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.563
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.947
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.75
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.944
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.592
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.86
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.843
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.11,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.628
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.854
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.771
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.91
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.921
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.616
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.987
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.826
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.991
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.604
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.888
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.861
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "rotate3_scale0.95",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.38,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.627
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.872
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.776
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.897
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.949
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.653
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.985
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.815
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.973
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 0.981
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.888
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.886
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "shift_60_-40px",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 7.98,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.67
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.872
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.781
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.898
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.943
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.646
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.823
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.966
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.878
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.886
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 7.4,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.638
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.864
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.771
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.905
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.945
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.629
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.99
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.825
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.963
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.889
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.888
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "background_clutter",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 8.66,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.633
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.866
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.771
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.905
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.947
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.622
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.984
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.827
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.964
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.881
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.884
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_M8_nuts_3",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 7.91,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.623
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.861
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.772
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.906
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.942
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.991
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.825
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.963
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.883
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.809
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_large_washer_5",
+      "case": "main",
+      "image": "BG_00_TestImage3.png",
+      "runtime_s": 9.46,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.749
+        },
+        {
+          "part": "large_washer_5",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.758
+        },
+        {
+          "part": "large_washer_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "large_washer_2",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.876
+        },
+        {
+          "part": "large_washer_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.938
+        },
+        {
+          "part": "M8_nuts_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.656
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.983
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.818
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.957
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.646
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.91
+        }
+      ]
+    },
+    {
+      "set": "real",
+      "variant": "original",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 4.0,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.825
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.537
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "dark_gamma1.8",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 10.36,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.855
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.598
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "bright_gamma0.55",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 4.48,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.836
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 0.571
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "uneven_light",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 5.27,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.777
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.563
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "blur_sigma3",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 4.94,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.836
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "noise_sigma12",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 3.89,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.962
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.751
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.503
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.843
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.649
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "jpeg_q25",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 3.78,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.993
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.823
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.874
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.652
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "rotate3_scale0.95",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 3.49,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.817
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.528
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "shift_60_-40px",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 15.41,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.976
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.841
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.546
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "greyscale",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 4.3,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.817
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.535
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.539
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "background_clutter",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 5.36,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.827
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.538
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_Bolts_M10_5",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 4.33,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "ABSENT",
+          "pred": "UNCERTAIN",
+          "confidence": 0.0
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.538
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "set": "synthetic",
+      "variant": "removed_Bolts_M8_4",
+      "case": "testcase2",
+      "image": "BG_00.png",
+      "runtime_s": 3.92,
+      "alignment": "ecc-homography",
+      "rows": [
+        {
+          "part": "Side cover-1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.834
+        },
+        {
+          "part": "Bolts_M10_5",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.828
+        },
+        {
+          "part": "Bolts_M10_1",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 0.537
+        },
+        {
+          "part": "Bolts_M8_4",
+          "gt": "ABSENT",
+          "pred": "ABSENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_3",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        },
+        {
+          "part": "Bolts_M8_2",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.988
+        },
+        {
+          "part": "Bolts_M8_1",
+          "gt": "ABSENT",
+          "pred": "PRESENT",
+          "confidence": 0.851
+        },
+        {
+          "part": "Box",
+          "gt": "PRESENT",
+          "pred": "PRESENT",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

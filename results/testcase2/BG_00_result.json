@@ -1,0 +1,439 @@
+{
+  "real_image": "BG_00.png",
+  "alignment": {
+    "method": "ecc-homography",
+    "ecc_score": 0.7123,
+    "note": "",
+    "H_cad_to_real": [
+      [
+        0.976683,
+        0.023278,
+        3.013753
+      ],
+      [
+        -0.009832,
+        1.000118,
+        20.350021
+      ],
+      [
+        -9e-06,
+        1.1e-05,
+        1.0
+      ]
+    ]
+  },
+  "summary": {
+    "PRESENT": 6,
+    "ABSENT": 2,
+    "UNCERTAIN": 0,
+    "NOT_VISIBLE_IN_CAD_VIEW": 24
+  },
+  "parts": [
+    {
+      "name": "Side cover-1",
+      "stencil": 2,
+      "status": "PRESENT",
+      "confidence": 1.0,
+      "presence_score": 1.0,
+      "shape_score": 1.0,
+      "peer_score": null,
+      "peer_oddness": null,
+      "reason": "CAD outline found (NCC 0.72)",
+      "cad_bbox_xywh": [
+        1038,
+        622,
+        877,
+        698
+      ],
+      "cad_visible_pixels": 543866,
+      "offset_px": [
+        1.8,
+        7.3
+      ],
+      "offset_rel": 0.007,
+      "features": {
+        "outline": 0.7189,
+        "struct": 0.5144,
+        "struct_at_zero": 0.5121,
+        "dx": 1.8137,
+        "dy": 7.255,
+        "rot_deg": 0.0,
+        "scale": 1.0,
+        "size_px": 1121.7146,
+        "large": true,
+        "work_area": 165363.0
+      }
+    },
+    {
+      "name": "Bolts_M10_5",
+      "stencil": 15,
+      "status": "PRESENT",
+      "confidence": 0.825,
+      "presence_score": 0.773,
+      "shape_score": 0.773,
+      "peer_score": null,
+      "peer_oddness": null,
+      "reason": "CAD outline found (NCC 0.64)",
+      "cad_bbox_xywh": [
+        548,
+        1332,
+        37,
+        136
+      ],
+      "cad_visible_pixels": 4074,
+      "offset_px": [
+        -3.6,
+        -12.7
+      ],
+      "offset_rel": 0.094,
+      "features": {
+        "outline": 0.6433,
+        "struct": 0.7051,
+        "struct_at_zero": 0.2456,
+        "dx": -3.6275,
+        "dy": -12.6962,
+        "rot_deg": 0.0,
+        "scale": 0.9,
+        "size_px": 140.7849,
+        "large": false,
+        "work_area": 1239.0
+      }
+    },
+    {
+      "name": "Bolts_M10_1",
+      "stencil": 19,
+      "status": "PRESENT",
+      "confidence": 0.537,
+      "presence_score": 0.398,
+      "shape_score": 0.398,
+      "peer_score": null,
+      "peer_oddness": null,
+      "reason": "CAD outline found (NCC 0.55)",
+      "cad_bbox_xywh": [
+        505,
+        413,
+        41,
+        146
+      ],
+      "cad_visible_pixels": 4708,
+      "offset_px": [
+        -5.4,
+        3.6
+      ],
+      "offset_rel": 0.043,
+      "features": {
+        "outline": 0.5495,
+        "struct": 0.6245,
+        "struct_at_zero": 0.3079,
+        "dx": -5.4412,
+        "dy": 3.6275,
+        "rot_deg": 0.0,
+        "scale": 0.9,
+        "size_px": 150.9777,
+        "large": false,
+        "work_area": 1433.0
+      }
+    },
+    {
+      "name": "Bolts_M8_4",
+      "stencil": 28,
+      "status": "PRESENT",
+      "confidence": 1.0,
+      "presence_score": 1.0,
+      "shape_score": 1.0,
+      "peer_score": 1.0,
+      "peer_oddness": 0.269,
+      "reason": "CAD outline found (NCC 0.81); looks like its same-type peers (oddness 0.3)",
+      "cad_bbox_xywh": [
+        1080,
+        1167,
+        116,
+        134
+      ],
+      "cad_visible_pixels": 11899,
+      "offset_px": [
+        -1.8,
+        0.0
+      ],
+      "offset_rel": 0.01,
+      "features": {
+        "outline": 0.8055,
+        "struct": 0.6106,
+        "struct_at_zero": 0.3793,
+        "dx": -1.8137,
+        "dy": 0.0,
+        "rot_deg": 10.0,
+        "scale": 1.1,
+        "size_px": 177.4511,
+        "large": false,
+        "work_area": 3618.0
+      }
+    },
+    {
+      "name": "Bolts_M8_3",
+      "stencil": 29,
+      "status": "PRESENT",
+      "confidence": 1.0,
+      "presence_score": 1.0,
+      "shape_score": 1.0,
+      "peer_score": 1.0,
+      "peer_oddness": 0.269,
+      "reason": "CAD outline found (NCC 0.79); looks like its same-type peers (oddness 0.3)",
+      "cad_bbox_xywh": [
+        1753,
+        1164,
+        119,
+        131
+      ],
+      "cad_visible_pixels": 11578,
+      "offset_px": [
+        1.8,
+        1.8
+      ],
+      "offset_rel": 0.014,
+      "features": {
+        "outline": 0.7908,
+        "struct": 0.6108,
+        "struct_at_zero": 0.4656,
+        "dx": 1.8137,
+        "dy": 1.8137,
+        "rot_deg": -20.0,
+        "scale": 1.1,
+        "size_px": 177.1543,
+        "large": false,
+        "work_area": 3516.0
+      }
+    },
+    {
+      "name": "Bolts_M8_2",
+      "stencil": 30,
+      "status": "ABSENT",
+      "confidence": 1.0,
+      "presence_score": 0.0,
+      "shape_score": 0.993,
+      "peer_score": 0.0,
+      "peer_oddness": 2.898,
+      "reason": "outline-like edges, but appearance differs from same-type parts (oddness 2.9)",
+      "cad_bbox_xywh": [
+        1073,
+        651,
+        120,
+        136
+      ],
+      "cad_visible_pixels": 12171,
+      "offset_px": [
+        7.3,
+        -12.7
+      ],
+      "offset_rel": 0.081,
+      "features": {
+        "outline": 0.6982,
+        "struct": 0.5468,
+        "struct_at_zero": 0.2809,
+        "dx": 7.255,
+        "dy": -12.6962,
+        "rot_deg": 10.0,
+        "scale": 0.9,
+        "size_px": 181.2026,
+        "large": false,
+        "work_area": 3685.0
+      }
+    },
+    {
+      "name": "Bolts_M8_1",
+      "stencil": 31,
+      "status": "ABSENT",
+      "confidence": 1.0,
+      "presence_score": 0.0,
+      "shape_score": 0.773,
+      "peer_score": 0.0,
+      "peer_oddness": 2.66,
+      "reason": "outline-like edges, but appearance differs from same-type parts (oddness 2.7)",
+      "cad_bbox_xywh": [
+        1767,
+        659,
+        122,
+        133
+      ],
+      "cad_visible_pixels": 12331,
+      "offset_px": [
+        1.8,
+        -3.6
+      ],
+      "offset_rel": 0.023,
+      "features": {
+        "outline": 0.6433,
+        "struct": 0.4611,
+        "struct_at_zero": 0.2437,
+        "dx": 1.8137,
+        "dy": -3.6275,
+        "rot_deg": -10.0,
+        "scale": 0.9,
+        "size_px": 179.7169,
+        "large": false,
+        "work_area": 3739.0
+      }
+    },
+    {
+      "name": "Box",
+      "stencil": 32,
+      "status": "PRESENT",
+      "confidence": 1.0,
+      "presence_score": 1.0,
+      "shape_score": 1.0,
+      "peer_score": null,
+      "peer_oddness": null,
+      "reason": "CAD outline found (NCC 0.87)",
+      "cad_bbox_xywh": [
+        535,
+        288,
+        1837,
+        1324
+      ],
+      "cad_visible_pixels": 1683402,
+      "offset_px": [
+        0.0,
+        -1.8
+      ],
+      "offset_rel": 0.001,
+      "features": {
+        "outline": 0.8696,
+        "struct": 0.6466,
+        "struct_at_zero": 0.6466,
+        "dx": 0.0,
+        "dy": -1.8137,
+        "rot_deg": 0.0,
+        "scale": 1.0,
+        "size_px": 2264.6969,
+        "large": true,
+        "work_area": 511699.0
+      }
+    }
+  ],
+  "not_visible_in_cad_view": [
+    {
+      "name": "Side cover 2",
+      "stencil": 1,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Large_washer-2",
+      "stencil": 3,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Large_washer-3",
+      "stencil": 4,
+      "raw_pixels": 40
+    },
+    {
+      "name": "Large_washer-4",
+      "stencil": 5,
+      "raw_pixels": 37
+    },
+    {
+      "name": "Large_washer-5",
+      "stencil": 6,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Large_washer-1",
+      "stencil": 7,
+      "raw_pixels": 58
+    },
+    {
+      "name": "Small_Washer_2",
+      "stencil": 8,
+      "raw_pixels": 1513
+    },
+    {
+      "name": "Small_Washer_1",
+      "stencil": 9,
+      "raw_pixels": 1000
+    },
+    {
+      "name": "Nuts_M10_5",
+      "stencil": 10,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Nuts_M10_4",
+      "stencil": 11,
+      "raw_pixels": 24
+    },
+    {
+      "name": "Nuts_M10_3",
+      "stencil": 12,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Nuts_M10_2",
+      "stencil": 13,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Nuts_M10_1",
+      "stencil": 14,
+      "raw_pixels": 60
+    },
+    {
+      "name": "Bolts_M10_4",
+      "stencil": 16,
+      "raw_pixels": 1746
+    },
+    {
+      "name": "Bolts_M10_3",
+      "stencil": 17,
+      "raw_pixels": 787
+    },
+    {
+      "name": "Bolts_M10_2",
+      "stencil": 18,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Nuts_M8_6",
+      "stencil": 20,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Nuts_M8_5",
+      "stencil": 21,
+      "raw_pixels": 66
+    },
+    {
+      "name": "Nuts_M8_4",
+      "stencil": 22,
+      "raw_pixels": 122
+    },
+    {
+      "name": "Nuts_M8_3",
+      "stencil": 23,
+      "raw_pixels": 129
+    },
+    {
+      "name": "Nuts_M8_2",
+      "stencil": 24,
+      "raw_pixels": 2267
+    },
+    {
+      "name": "Nuts_M8_1",
+      "stencil": 25,
+      "raw_pixels": 30
+    },
+    {
+      "name": "Bolts_M8_6",
+      "stencil": 26,
+      "raw_pixels": 0
+    },
+    {
+      "name": "Bolts_M8_5",
+      "stencil": 27,
+      "raw_pixels": 0
+    }
+  ],
+  "runtime_s": 5.57,
+  "warnings": [
+    "JSON key '0000_00.bmp' does not match mask file 'Mask_00_00.bmp' - assuming it describes this mask."
+  ]
+}
