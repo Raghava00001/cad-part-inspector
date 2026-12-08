@@ -12,7 +12,7 @@ import pytest
 import main as cli
 from partcheck.decide import ABSENT, PRESENT, UNCERTAIN
 from partcheck.io import InputError, discover_case
-from partcheck.pipeline import CaseModel, ImageResult
+from partcheck.pipeline import CaseModel, ImageResult, analyse_image
 from tests.conftest import DATA, run_synth, status
 from tests.synth import make_photo, write_case
 
@@ -153,3 +153,41 @@ def test_cli_unicode_path_on_cp1252_console(tmp_path: Path) -> None:
         timeout=300,
     )
     assert p.returncode == 0, p.stderr.decode(errors="replace")[-500:]
+
+
+def _close(a: object, b: object, tol: float = 1e-3) -> bool:
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_close(a[k], b[k], tol) for k in a)
+    if isinstance(a, list | tuple) and isinstance(b, list | tuple):
+        return len(a) == len(b) and all(_close(x, y, tol) for x, y in zip(a, b, strict=True))
+    if isinstance(a, float | int) and isinstance(b, float | int) and not isinstance(a, bool):
+        return abs(a - b) <= tol
+    return a == b
+
+
+def test_cad_cache_gives_same_result(tmp_path: Path) -> None:
+    """Upgrade 4: CAD-side results are cached on the CaseModel and reused for the next photo.
+    A warm cache must give the same per-part output as a fresh model: identical statuses,
+    numbers equal up to last-digit float noise (SIMD summation order varies between calls)."""
+    write_case(tmp_path, missing=(3,))
+    model = CaseModel(discover_case(tmp_path))
+    first = analyse_image(model, tmp_path / "BG_00.png")
+    warm = analyse_image(model, tmp_path / "BG_00.png")
+    fresh = analyse_image(CaseModel(discover_case(tmp_path)), tmp_path / "BG_00.png")
+    for res in (warm, fresh):
+        assert [p.decision.status for p in res.parts] == [p.decision.status for p in first.parts]
+        assert _close([p.as_dict() for p in res.parts], [p.as_dict() for p in first.parts])
+
+
+def test_cad_cache_keys_are_per_part(tmp_path: Path) -> None:
+    """Regression (upgrade 4 bug): a loop variable named ``key`` shadowed the cache key, so
+    after the first match every part stored and read templates under the key 'outline' and
+    parts got each other's templates (washers matched with nut outlines on the real data)."""
+    write_case(tmp_path)
+    model = CaseModel(discover_case(tmp_path))
+    analyse_image(model, tmp_path / "BG_00.png")
+    tmpl_keys = [k for k in model.cache if isinstance(k, tuple) and k[0] == "tmpl"]
+    assert tmpl_keys
+    names = {r.name for r in model.visible}
+    assert all(isinstance(k[1], int) and k[2] in names for k in tmpl_keys)
+    assert {k[2] for k in tmpl_keys} == names

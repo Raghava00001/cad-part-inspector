@@ -92,14 +92,22 @@ class FeatureExtractor:
     ROTATIONS: tuple[float, ...] = (0.0, -10.0, 10.0, -20.0, 20.0, -30.0)
     SCALES: tuple[float, ...] = (1.0, 0.9, 1.1)
 
-    def __init__(self, cad: np.ndarray, real_aligned: np.ndarray) -> None:
+    def __init__(self, cad: np.ndarray, real_aligned: np.ndarray, cache: dict | None = None) -> None:
+        """``cache``: a dict kept per CAD case (CaseModel.cache). Everything derived from the
+        CAD alone (work image, part masks, templates) is stored there and reused for the
+        next photo of the same case - exact, the results do not change."""
         if cad.shape[:2] != real_aligned.shape[:2]:
             raise ValueError("FeatureExtractor expects the photo already warped onto the CAD frame")
         h, w = cad.shape[:2]
         self.s = min(1.0, WORK_LONG_SIDE / max(h, w))
-        self.cad = self._gray(cad)
+        self.cache = {} if cache is None else cache
+        if "cad_gray" not in self.cache:
+            self.cache["cad_gray"] = self._gray(cad)
+        self.cad = self.cache["cad_gray"]
         self.real = self._gray(real_aligned)
-        self.cad_p99 = _p99(self.cad)
+        if "cad_p99" not in self.cache:
+            self.cache["cad_p99"] = _p99(self.cad)
+        self.cad_p99 = self.cache["cad_p99"]
         self.real_or = _orient_field(self.real, _p99(self.real))
         self.real_lab = self._lab(real_aligned)
         # appearance descriptor images, median-filtered: sensor noise and JPEG blocks
@@ -129,8 +137,20 @@ class FeatureExtractor:
         return cv2.cvtColor(self._resize(c), cv2.COLOR_BGR2LAB)
 
     def work_mask(self, region: PartRegion) -> np.ndarray:
-        m = self._resize(region.mask.astype(np.uint8))
-        return m > 0
+        key = ("mask", region.stencil, region.name)
+        if key not in self.cache:
+            self.cache[key] = self._resize(region.mask.astype(np.uint8)) > 0
+        return self.cache[key]
+
+    def _template_cached(
+        self, key: tuple, m: np.ndarray, c: tuple[float, float], rot: float, sc: float, win: tuple[int, int, int, int]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
+        """``_template`` + its 'has structure' flag, memoised per (part, rotation, scale)."""
+        k = ("tmpl", *key, round(rot, 3), round(sc, 3))
+        if k not in self.cache:
+            tmpl, tfull, tband = self._template(m, c, rot, sc, win)
+            self.cache[k] = (tmpl, tfull, tband, bool(tmpl.std() >= 1e-4))
+        return self.cache[k]
 
     # ------------------------------------------------------------ helpers
     def _template(
@@ -188,6 +208,7 @@ class FeatureExtractor:
         sub-pixel peak interpolation, relative scale (0.80..1.20, final step 0.02) and
         the outline NCC at that pose. Searches only +-4 work px around the coarse match."""
         m = self.work_mask(region)
+        ckey = (region.stencil, region.name)  # cache key (CAD-side, per part)
         hh, ww = m.shape
         x, y, bw, bh = (int(round(v * self.s)) for v in region.bbox)
         bw, bh = max(bw, 1), max(bh, 1)
@@ -204,8 +225,8 @@ class FeatureExtractor:
 
         def try_pose(sc: float, rot: float) -> None:
             nonlocal best
-            tmpl, _, tband = self._template(m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
-            if tmpl.std() < 1e-4 or tband.sum() < 12:
+            tmpl, _, tband, ok = self._template_cached(ckey, m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
+            if not ok or tband.sum() < 12:
                 return
             if search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
                 return
@@ -235,6 +256,7 @@ class FeatureExtractor:
     def compute(self, region: PartRegion, search_scale: float = 1.0) -> PartFeatures:
         """``search_scale`` widens the local search (used when global alignment is weak)."""
         m = self.work_mask(region)
+        ckey = (region.stencil, region.name)  # cache key (CAD-side, per part)
         hh, ww = m.shape
         x, y, bw, bh = (int(round(v * self.s)) for v in region.bbox)
         bw, bh = max(bw, 1), max(bh, 1)
@@ -259,8 +281,8 @@ class FeatureExtractor:
         struct0 = -1.0
         for sc in scales:
             for rot in rots:
-                tmpl, tfull, tband = self._template(m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
-                if tmpl.std() < 1e-4 or search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
+                tmpl, tfull, tband, ok = self._template_cached(ckey, m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
+                if not ok or search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
                     continue
                 for key, mk in (("full", tfull), ("outline", tband)):
                     if mk.sum() < 12:

@@ -57,8 +57,32 @@ def _plausible(H: np.ndarray, shape: tuple[int, int]) -> bool:
     return move < 0.15 * max(h, w) and 0.6 * h * w < area < 1.6 * h * w
 
 
-def estimate_alignment(cad: np.ndarray, real: np.ndarray, roi: np.ndarray | None = None) -> Alignment:
+def _cad_level(
+    cad: np.ndarray, roi: np.ndarray | None, s: float, cache: dict | None
+) -> tuple[np.ndarray, np.ndarray | None]:
+    """CAD gradient image and ROI mask at pyramid scale ``s`` (memoised in ``cache``)."""
+    key = ("ecc_level", round(s, 6))
+    if cache is not None and key in cache:
+        return cache[key]
+    a = gradient_magnitude(cv2.resize(cad, None, fx=s, fy=s, interpolation=cv2.INTER_AREA))
+    a = cv2.GaussianBlur(a, (0, 0), 2.0)
+    m = None
+    if roi is not None:
+        m = cv2.resize(roi.astype(np.uint8), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_NEAREST)
+        if m.sum() < 100:
+            m = None
+    if cache is not None:
+        cache[key] = (a, m)
+    return a, m
+
+
+def estimate_alignment(
+    cad: np.ndarray, real: np.ndarray, roi: np.ndarray | None = None, cache: dict | None = None
+) -> Alignment:
     """Estimate H (CAD -> real). ``cad`` and ``real`` must have the same size.
+
+    ``cache`` (per CAD case) keeps the CAD-side gradient images and ROI masks of each
+    pyramid level, so the next photo of the same case reuses them (exact).
 
     Fallback chain: homography ECC -> affine ECC -> identity. Each result is
     sanity-checked; the caller widens its local search when the method is weak.
@@ -75,15 +99,9 @@ def estimate_alignment(cad: np.ndarray, real: np.ndarray, roi: np.ndarray | None
         cc = -1.0
         try:
             for s in levels:
-                a = gradient_magnitude(cv2.resize(cad, None, fx=s, fy=s, interpolation=cv2.INTER_AREA))
+                a, m = _cad_level(cad, roi, s, cache)
                 b = gradient_magnitude(cv2.resize(real, None, fx=s, fy=s, interpolation=cv2.INTER_AREA))
-                a = cv2.GaussianBlur(a, (0, 0), 2.0)
                 b = cv2.GaussianBlur(b, (0, 0), 2.0)
-                m = None
-                if roi is not None:
-                    m = cv2.resize(roi.astype(np.uint8), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_NEAREST)
-                    if m.sum() < 100:
-                        m = None
                 Hs = _scale_h(H, s)
                 warp = Hs.astype(np.float32) if mode == cv2.MOTION_HOMOGRAPHY else Hs[:2].astype(np.float32)
                 cc, warp = cv2.findTransformECC(a, b, warp, mode, crit, m, 5)

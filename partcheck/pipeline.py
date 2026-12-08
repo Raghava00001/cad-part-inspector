@@ -123,6 +123,8 @@ class CaseModel:
         self.roi = cv2.dilate((self.stencil > 0).astype(np.uint8), np.ones((k, k), np.uint8))
         # Problem 2 prototype: tolerances from placement.json next to the mask (optional)
         self.placement_cfg: PlacementConfig = load_placement_config(inputs.mask_path.parent, self.visible)
+        # CAD-only intermediate results, reused for every photo of this case (exact)
+        self.cache: dict = {}
 
 
 def analyse_image(
@@ -141,7 +143,7 @@ def analyse_image(
         real = cv2.resize(real, (w, h), interpolation=cv2.INTER_AREA)
         warnings.append(f"Photo resized to the CAD render size {w}x{h}.")
 
-    align = estimate_alignment(model.cad, real, model.roi)
+    align = estimate_alignment(model.cad, real, model.roi, model.cache)
     weak = align.method != "ecc-homography"
     if weak:
         warnings.append(f"Global alignment fell back to '{align.method}': {align.note}")
@@ -155,7 +157,7 @@ def analyse_image(
             "Photo could not be registered to the CAD view (different viewpoint, wrong photo, or "
             "heavy clutter) - all parts reported as UNCERTAIN."
         )
-    fx = FeatureExtractor(model.cad, real_aligned)
+    fx = FeatureExtractor(model.cad, real_aligned, model.cache)
     if fx.grey:
         warnings.append("Photo has no colour; the peer check uses its grey-scale thresholds.")
     feats = [fx.compute(r, search_scale=1.6 if weak else 1.0) for r in model.visible]
