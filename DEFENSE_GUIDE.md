@@ -190,7 +190,8 @@ I added an IRLS refinement that is a smooth function of the data. (BUG_HUNT #6.)
 * The homography has 8 degrees of freedom; in a sparse scene it can absorb part of a real move.
   A synthetic test documents this (`test_known_limit_homography_absorbs_part_of_a_move`).
 * There is one real displaced example (TestImage2). The tolerances were chosen by looking at the
-  unmodified parts, so the margin is thin and the numbers are a calibration, not a validation.
+  unmodified parts, so the margin is thin and the numbers are a calibration, not a validation. (The
+  moved nut measured 19.1 px in the committed run and 18.6 px in a fresh-clone run; "bad" is 18 px.)
 * mm values hold only at the depth of the reference part.
 
 **Q: Does the placement check raise false alarms?**

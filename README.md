@@ -283,8 +283,9 @@ Results on the provided photos (from `python scripts/readme_tables.py`):
 | testcase2 / `BG_00.png` | 4 | 4 | 0 | 0 | 0 | none |
 
 * **The moved bolt is found.** In `BG_00_TestImage2` (the top-right bolt was cut out and pasted back
-  displaced) exactly its washer and nut are MISPLACED, both at 19.1 px, just above the 18 px "bad" tolerance.
-  The margin is thin. Among all other parts the largest residual is 13.8 px (`Bolts_M10_5` in TestCase2,
+  displaced) exactly its washer and nut are MISPLACED, both at 19.1 px in the committed results, just
+  above the 18 px "bad" tolerance. The margin is thin, and the residuals move by about half a pixel
+  between runs: a run in a fresh clone gave 19.6 px (washer) and 18.6 px (nut), with the same statuses. Among all other parts the largest residual is 13.8 px (`Bolts_M10_5` in TestCase2,
   = 1.56 mm, below the 1.7 mm "ok" tolerance).
 * **`M8_nuts_3` is UNCERTAIN in every photo.** It sits on the side of the assembly, closer to the
   camera, so it looks 22–26% bigger than the CAD predicts. This is parallax, which a single homography
@@ -296,9 +297,11 @@ On the synthetic sets, the placement table in Results above scores the same chec
 parts are that bolt's washer and nut in every variant of `BG_00_TestImage2`, and every flag on
 another part is a false flag. The false flags come in clusters (several parts in the same photo),
 which points to the residual model failing for the whole photo; the exact cause is not established.
-They also vary between runs: a previous run of the same pipeline code gave 16 false flags in 5 photos
-on v2 (7 in 2 photos on v1, the same as now), because OpenCV's threaded registration changes the
-homography in the last digits and some residuals sit near a tolerance.
+They also vary between runs. Three runs of the same pipeline code gave 16, 23 (the table above) and 20
+false flags on v2, in 5, 7 and 6 photos; v1 gave 7 in 2 photos every time. The presence results were
+identical in all three runs (the third in a fresh clone with a new venv). The likely reason is that
+OpenCV's threaded registration changes the homography in the last digits, and some residuals sit
+near a tolerance.
 
 **Limits of the prototype:**
 * It is 2-D: no camera calibration, no 6-DoF pose, so it is blind to parallax.
