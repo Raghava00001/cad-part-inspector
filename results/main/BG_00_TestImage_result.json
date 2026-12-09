@@ -2,18 +2,18 @@
   "real_image": "BG_00_TestImage.png",
   "alignment": {
     "method": "ecc-homography",
-    "ecc_score": 0.6592,
+    "ecc_score": 0.6591,
     "note": "",
     "H_cad_to_real": [
       [
-        1.011578,
-        -0.033515,
-        -27.527823
+        1.011298,
+        -0.033443,
+        -27.190355
       ],
       [
-        -0.008087,
-        0.968463,
-        24.321561
+        -0.008111,
+        0.968382,
+        24.354382
       ],
       [
         -1e-06,
@@ -33,12 +33,12 @@
       "name": "box",
       "stencil": 2,
       "status": "PRESENT",
-      "confidence": 0.593,
-      "presence_score": 0.47,
-      "shape_score": 0.47,
+      "confidence": 0.594,
+      "presence_score": 0.472,
+      "shape_score": 0.472,
       "peer_score": null,
       "peer_oddness": null,
-      "reason": "CAD outline found (NCC 0.51)",
+      "reason": "CAD outline found (NCC 0.52)",
       "cad_bbox_xywh": [
         1255,
         193,
@@ -52,9 +52,9 @@
       ],
       "offset_rel": 0.001,
       "features": {
-        "outline": 0.5146,
-        "struct": 0.4436,
-        "struct_at_zero": 0.4436,
+        "outline": 0.5151,
+        "struct": 0.4439,
+        "struct_at_zero": 0.4439,
         "dx": 2.52,
         "dy": 2.52,
         "rot_deg": 0.0,
@@ -62,18 +62,19 @@
         "size_px": 2650.8064,
         "large": true,
         "work_area": 420778.0
-      }
+      },
+      "placement": null
     },
     {
       "name": "large_washer_5",
       "stencil": 6,
       "status": "PRESENT",
-      "confidence": 0.868,
-      "presence_score": 0.828,
-      "shape_score": 0.828,
+      "confidence": 0.87,
+      "presence_score": 0.831,
+      "shape_score": 0.831,
       "peer_score": 1.0,
-      "peer_oddness": 0.393,
-      "reason": "CAD outline found (NCC 0.66); looks like its same-type peers (oddness 0.4)",
+      "peer_oddness": 0.462,
+      "reason": "CAD outline found (NCC 0.66); looks like its same-type peers (oddness 0.5)",
       "cad_bbox_xywh": [
         1518,
         1897,
@@ -87,9 +88,9 @@
       ],
       "offset_rel": 0.057,
       "features": {
-        "outline": 0.6569,
-        "struct": 0.6448,
-        "struct_at_zero": 0.5507,
+        "outline": 0.6578,
+        "struct": 0.6461,
+        "struct_at_zero": 0.5526,
         "dx": 15.12,
         "dy": 5.04,
         "rot_deg": 0.0,
@@ -97,6 +98,18 @@
         "size_px": 280.9885,
         "large": false,
         "work_area": 2193.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 9.4,
+        "residual_mm": null,
+        "offset_px": [
+          22.5,
+          4.9
+        ],
+        "size_ratio": 0.905,
+        "outline_ncc": 0.663,
+        "reason": "off by 9.4 px (tol 15/18 px); size x0.91 (tol +-15%/30%)"
       }
     },
     {
@@ -107,7 +120,7 @@
       "presence_score": 1.0,
       "shape_score": 1.0,
       "peer_score": 1.0,
-      "peer_oddness": 0.801,
+      "peer_oddness": 0.813,
       "reason": "CAD outline found (NCC 0.71); looks like its same-type peers (oddness 0.8)",
       "cad_bbox_xywh": [
         1405,
@@ -122,9 +135,9 @@
       ],
       "offset_rel": 0.068,
       "features": {
-        "outline": 0.7063,
+        "outline": 0.7068,
         "struct": 0.6353,
-        "struct_at_zero": 0.508,
+        "struct_at_zero": 0.5078,
         "dx": 12.6,
         "dy": 22.68,
         "rot_deg": -30.0,
@@ -132,6 +145,18 @@
         "size_px": 383.6115,
         "large": false,
         "work_area": 3966.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 8.3,
+        "residual_mm": null,
+        "offset_px": [
+          12.1,
+          22.3
+        ],
+        "size_ratio": 1.053,
+        "outline_ncc": 0.707,
+        "reason": "off by 8.3 px (tol 15/18 px); size x1.05 (tol +-15%/30%)"
       }
     },
     {
@@ -142,8 +167,8 @@
       "presence_score": 1.0,
       "shape_score": 1.0,
       "peer_score": 1.0,
-      "peer_oddness": 0.403,
-      "reason": "CAD outline found (NCC 0.75); looks like its same-type peers (oddness 0.4)",
+      "peer_oddness": 0.455,
+      "reason": "CAD outline found (NCC 0.75); looks like its same-type peers (oddness 0.5)",
       "cad_bbox_xywh": [
         2553,
         1851,
@@ -157,7 +182,7 @@
       ],
       "offset_rel": 0.026,
       "features": {
-        "outline": 0.7478,
+        "outline": 0.7479,
         "struct": 0.7345,
         "struct_at_zero": 0.6188,
         "dx": 0.0,
@@ -167,17 +192,29 @@
         "size_px": 286.2724,
         "large": false,
         "work_area": 1973.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 5.7,
+        "residual_mm": null,
+        "offset_px": [
+          -1.3,
+          13.2
+        ],
+        "size_ratio": 0.947,
+        "outline_ncc": 0.751,
+        "reason": "off by 5.7 px (tol 15/18 px); size x0.95 (tol +-15%/30%)"
       }
     },
     {
       "name": "large_washer_2",
       "stencil": 9,
       "status": "PRESENT",
-      "confidence": 0.917,
-      "presence_score": 0.892,
-      "shape_score": 0.892,
+      "confidence": 0.915,
+      "presence_score": 0.89,
+      "shape_score": 0.89,
       "peer_score": 1.0,
-      "peer_oddness": 0.602,
+      "peer_oddness": 0.634,
       "reason": "CAD outline found (NCC 0.67); looks like its same-type peers (oddness 0.6)",
       "cad_bbox_xywh": [
         2040,
@@ -192,8 +229,8 @@
       ],
       "offset_rel": 0.039,
       "features": {
-        "outline": 0.6729,
-        "struct": 0.6154,
+        "outline": 0.6724,
+        "struct": 0.6156,
         "struct_at_zero": 0.4838,
         "dx": 0.0,
         "dy": 12.6,
@@ -202,6 +239,18 @@
         "size_px": 325.8897,
         "large": false,
         "work_area": 2681.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 0.4,
+        "residual_mm": null,
+        "offset_px": [
+          0.2,
+          12.3
+        ],
+        "size_ratio": 0.947,
+        "outline_ncc": 0.672,
+        "reason": "off by 0.4 px (tol 15/18 px); size x0.95 (tol +-15%/30%)"
       }
     },
     {
@@ -212,7 +261,7 @@
       "presence_score": 0.0,
       "shape_score": 0.0,
       "peer_score": 0.0,
-      "peer_oddness": 2.857,
+      "peer_oddness": 2.862,
       "reason": "no part-shaped outline at the expected place (NCC 0.33)",
       "cad_bbox_xywh": [
         2658,
@@ -227,9 +276,9 @@
       ],
       "offset_rel": 0.227,
       "features": {
-        "outline": 0.3307,
-        "struct": 0.2672,
-        "struct_at_zero": -0.0814,
+        "outline": 0.3289,
+        "struct": 0.2653,
+        "struct_at_zero": -0.0818,
         "dx": -60.48,
         "dy": -60.48,
         "rot_deg": -10.0,
@@ -237,15 +286,16 @@
         "size_px": 376.3247,
         "large": false,
         "work_area": 3680.0
-      }
+      },
+      "placement": null
     },
     {
       "name": "M8_nuts_3",
       "stencil": 16,
       "status": "PRESENT",
-      "confidence": 0.645,
-      "presence_score": 0.538,
-      "shape_score": 0.538,
+      "confidence": 0.641,
+      "presence_score": 0.534,
+      "shape_score": 0.534,
       "peer_score": null,
       "peer_oddness": null,
       "reason": "CAD outline found (NCC 0.58)",
@@ -262,9 +312,9 @@
       ],
       "offset_rel": 0.123,
       "features": {
-        "outline": 0.5846,
-        "struct": 0.6078,
-        "struct_at_zero": 0.121,
+        "outline": 0.5834,
+        "struct": 0.6044,
+        "struct_at_zero": 0.1226,
         "dx": -10.08,
         "dy": 12.6,
         "rot_deg": 0.0,
@@ -272,6 +322,18 @@
         "size_px": 131.4271,
         "large": false,
         "work_area": 1010.0
+      },
+      "placement": {
+        "status": "UNCERTAIN",
+        "residual_px": 5.2,
+        "residual_mm": null,
+        "offset_px": [
+          -11.1,
+          14.4
+        ],
+        "size_ratio": 1.221,
+        "outline_ncc": 0.622,
+        "reason": "between tolerances: off by 5.2 px (tol 15/18 px); size x1.22 (tol +-15%/30%)"
       }
     },
     {
@@ -279,11 +341,11 @@
       "stencil": 22,
       "status": "PRESENT",
       "confidence": 0.986,
-      "presence_score": 0.982,
-      "shape_score": 0.982,
+      "presence_score": 0.981,
+      "shape_score": 0.981,
       "peer_score": 1.0,
-      "peer_oddness": 1.205,
-      "reason": "CAD outline found (NCC 0.70); looks like its same-type peers (oddness 1.2)",
+      "peer_oddness": 1.122,
+      "reason": "CAD outline found (NCC 0.70); looks like its same-type peers (oddness 1.1)",
       "cad_bbox_xywh": [
         2590,
         1883,
@@ -297,9 +359,9 @@
       ],
       "offset_rel": 0.078,
       "features": {
-        "outline": 0.6955,
-        "struct": 0.4647,
-        "struct_at_zero": 0.3284,
+        "outline": 0.6954,
+        "struct": 0.4648,
+        "struct_at_zero": 0.3282,
         "dx": -10.08,
         "dy": 15.12,
         "rot_deg": -20.0,
@@ -307,18 +369,30 @@
         "size_px": 233.6001,
         "large": false,
         "work_area": 3190.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 5.3,
+        "residual_mm": null,
+        "offset_px": [
+          -7.5,
+          13.8
+        ],
+        "size_ratio": 0.926,
+        "outline_ncc": 0.715,
+        "reason": "off by 5.3 px (tol 15/18 px); size x0.93 (tol +-15%/30%)"
       }
     },
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
       "stencil": 23,
       "status": "PRESENT",
-      "confidence": 0.821,
-      "presence_score": 0.768,
-      "shape_score": 0.768,
+      "confidence": 0.817,
+      "presence_score": 0.762,
+      "shape_score": 0.762,
       "peer_score": 1.0,
-      "peer_oddness": 0.653,
-      "reason": "CAD outline found (NCC 0.64); looks like its same-type peers (oddness 0.7)",
+      "peer_oddness": 0.583,
+      "reason": "CAD outline found (NCC 0.64); looks like its same-type peers (oddness 0.6)",
       "cad_bbox_xywh": [
         2080,
         1471,
@@ -332,9 +406,9 @@
       ],
       "offset_rel": 0.058,
       "features": {
-        "outline": 0.642,
-        "struct": 0.3596,
-        "struct_at_zero": 0.281,
+        "outline": 0.6405,
+        "struct": 0.3592,
+        "struct_at_zero": 0.2814,
         "dx": -7.56,
         "dy": 12.6,
         "rot_deg": -10.0,
@@ -342,6 +416,18 @@
         "size_px": 254.8192,
         "large": false,
         "work_area": 3907.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 12.2,
+        "residual_mm": null,
+        "offset_px": [
+          -11.5,
+          10.5
+        ],
+        "size_ratio": 1.011,
+        "outline_ncc": 0.644,
+        "reason": "off by 12.2 px (tol 15/18 px); size x1.01 (tol +-15%/30%)"
       }
     },
     {
@@ -352,8 +438,8 @@
       "presence_score": 0.0,
       "shape_score": 0.0,
       "peer_score": 0.0,
-      "peer_oddness": 4.089,
-      "reason": "no part-shaped outline at the expected place (NCC 0.35)",
+      "peer_oddness": 3.517,
+      "reason": "no part-shaped outline at the expected place (NCC 0.34)",
       "cad_bbox_xywh": [
         2699,
         931,
@@ -362,22 +448,23 @@
       ],
       "cad_visible_pixels": 30676,
       "offset_px": [
-        22.7,
-        -42.8
+        30.2,
+        -40.3
       ],
-      "offset_rel": 0.167,
+      "offset_rel": 0.173,
       "features": {
-        "outline": 0.3456,
-        "struct": 0.1943,
-        "struct_at_zero": -0.2146,
-        "dx": 22.68,
-        "dy": -42.84,
-        "rot_deg": -10.0,
+        "outline": 0.3441,
+        "struct": 0.1931,
+        "struct_at_zero": -0.2147,
+        "dx": 30.24,
+        "dy": -40.32,
+        "rot_deg": -20.0,
         "scale": 1.1,
         "size_px": 290.8936,
         "large": false,
         "work_area": 4837.0
-      }
+      },
+      "placement": null
     },
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
@@ -387,8 +474,8 @@
       "presence_score": 1.0,
       "shape_score": 1.0,
       "peer_score": 1.0,
-      "peer_oddness": 1.391,
-      "reason": "CAD outline found (NCC 0.71); looks like its same-type peers (oddness 1.4)",
+      "peer_oddness": 1.335,
+      "reason": "CAD outline found (NCC 0.71); looks like its same-type peers (oddness 1.3)",
       "cad_bbox_xywh": [
         1450,
         962,
@@ -402,9 +489,9 @@
       ],
       "offset_rel": 0.071,
       "features": {
-        "outline": 0.7066,
-        "struct": 0.4661,
-        "struct_at_zero": 0.2547,
+        "outline": 0.7076,
+        "struct": 0.4672,
+        "struct_at_zero": 0.2557,
         "dx": 2.52,
         "dy": 20.16,
         "rot_deg": -30.0,
@@ -412,17 +499,29 @@
         "size_px": 287.3353,
         "large": false,
         "work_area": 4956.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 7.4,
+        "residual_mm": null,
+        "offset_px": [
+          2.3,
+          20.2
+        ],
+        "size_ratio": 1.032,
+        "outline_ncc": 0.716,
+        "reason": "off by 7.4 px (tol 15/18 px); size x1.03 (tol +-15%/30%)"
       }
     },
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
       "stencil": 26,
       "status": "PRESENT",
-      "confidence": 0.862,
-      "presence_score": 0.82,
-      "shape_score": 0.82,
+      "confidence": 0.87,
+      "presence_score": 0.831,
+      "shape_score": 0.831,
       "peer_score": 1.0,
-      "peer_oddness": 0.814,
+      "peer_oddness": 0.786,
       "reason": "CAD outline found (NCC 0.66); looks like its same-type peers (oddness 0.8)",
       "cad_bbox_xywh": [
         1555,
@@ -437,9 +536,9 @@
       ],
       "offset_rel": 0.058,
       "features": {
-        "outline": 0.655,
-        "struct": 0.4403,
-        "struct_at_zero": 0.3099,
+        "outline": 0.6576,
+        "struct": 0.4418,
+        "struct_at_zero": 0.3108,
         "dx": 12.6,
         "dy": -2.52,
         "rot_deg": -10.0,
@@ -447,6 +546,18 @@
         "size_px": 222.7458,
         "large": false,
         "work_area": 3164.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 7.1,
+        "residual_mm": null,
+        "offset_px": [
+          13.1,
+          2.5
+        ],
+        "size_ratio": 0.989,
+        "outline_ncc": 0.678,
+        "reason": "off by 7.1 px (tol 15/18 px); size x0.99 (tol +-15%/30%)"
       }
     },
     {
@@ -472,9 +583,9 @@
       ],
       "offset_rel": 0.212,
       "features": {
-        "outline": 0.2861,
-        "struct": 0.3336,
-        "struct_at_zero": -0.013,
+        "outline": 0.2858,
+        "struct": 0.3345,
+        "struct_at_zero": -0.015,
         "dx": 7.56,
         "dy": -27.72,
         "rot_deg": 10.0,
@@ -482,13 +593,14 @@
         "size_px": 135.7062,
         "large": false,
         "work_area": 486.0
-      }
+      },
+      "placement": null
     },
     {
       "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
       "stencil": 32,
       "status": "PRESENT",
-      "confidence": 0.876,
+      "confidence": 0.875,
       "presence_score": 0.838,
       "shape_score": 0.838,
       "peer_score": null,
@@ -507,9 +619,9 @@
       ],
       "offset_rel": 0.155,
       "features": {
-        "outline": 0.6596,
-        "struct": 0.5384,
-        "struct_at_zero": -0.1104,
+        "outline": 0.6594,
+        "struct": 0.5382,
+        "struct_at_zero": -0.1102,
         "dx": -12.6,
         "dy": 12.6,
         "rot_deg": 0.0,
@@ -517,6 +629,18 @@
         "size_px": 114.6254,
         "large": false,
         "work_area": 873.0
+      },
+      "placement": {
+        "status": "OK",
+        "residual_px": 5.9,
+        "residual_mm": null,
+        "offset_px": [
+          -14.8,
+          11.1
+        ],
+        "size_ratio": 1.011,
+        "outline_ncc": 0.666,
+        "reason": "off by 5.9 px (tol 15/18 px); size x1.01 (tol +-15%/30%)"
       }
     }
   ],
@@ -612,6 +736,13 @@
       "raw_pixels": 0
     }
   ],
-  "runtime_s": 9.35,
-  "warnings": []
+  "runtime_s": 4.76,
+  "warnings": [],
+  "placement_check": {
+    "note": "prototype; no scale reference: tolerances in px of the CAD frame; position tol 15/18 px, size tol 15%/30%",
+    "counts": {
+      "OK": 9,
+      "UNCERTAIN": 1
+    }
+  }
 }

@@ -70,7 +70,8 @@
             "size_px": 1121.7146,
             "large": true,
             "work_area": 165363.0
-          }
+          },
+          "placement": null
         },
         {
           "name": "Bolts_M10_5",
@@ -105,6 +106,18 @@
             "size_px": 140.7849,
             "large": false,
             "work_area": 1239.0
+          },
+          "placement": {
+            "status": "OK",
+            "residual_px": 13.8,
+            "residual_mm": 1.55,
+            "offset_px": [
+              -3.5,
+              -12.2
+            ],
+            "size_ratio": 0.891,
+            "outline_ncc": 0.647,
+            "reason": "off by 1.6 mm (tol 1.7/2 mm); size x0.89 (tol +-15%/30%)"
           }
         },
         {
@@ -140,6 +153,18 @@
             "size_px": 150.9777,
             "large": false,
             "work_area": 1433.0
+          },
+          "placement": {
+            "status": "OK",
+            "residual_px": 4.4,
+            "residual_mm": 0.5,
+            "offset_px": [
+              -6.1,
+              3.5
+            ],
+            "size_ratio": 0.891,
+            "outline_ncc": 0.563,
+            "reason": "off by 0.5 mm (tol 1.7/2 mm); size x0.89 (tol +-15%/30%)"
           }
         },
         {
@@ -150,7 +175,7 @@
           "presence_score": 1.0,
           "shape_score": 1.0,
           "peer_score": 1.0,
-          "peer_oddness": 0.269,
+          "peer_oddness": 0.314,
           "reason": "CAD outline found (NCC 0.81); looks like its same-type peers (oddness 0.3)",
           "cad_bbox_xywh": [
             1080,
@@ -175,6 +200,18 @@
             "size_px": 177.4511,
             "large": false,
             "work_area": 3618.0
+          },
+          "placement": {
+            "status": "OK",
+            "residual_px": 2.0,
+            "residual_mm": 0.22,
+            "offset_px": [
+              -1.0,
+              -0.1
+            ],
+            "size_ratio": 1.109,
+            "outline_ncc": 0.814,
+            "reason": "off by 0.2 mm (tol 1.7/2 mm); size x1.11 (tol +-15%/30%)"
           }
         },
         {
@@ -185,7 +222,7 @@
           "presence_score": 1.0,
           "shape_score": 1.0,
           "peer_score": 1.0,
-          "peer_oddness": 0.269,
+          "peer_oddness": 0.314,
           "reason": "CAD outline found (NCC 0.79); looks like its same-type peers (oddness 0.3)",
           "cad_bbox_xywh": [
             1753,
@@ -210,6 +247,18 @@
             "size_px": 177.1543,
             "large": false,
             "work_area": 3516.0
+          },
+          "placement": {
+            "status": "OK",
+            "residual_px": 6.2,
+            "residual_mm": 0.7,
+            "offset_px": [
+              3.7,
+              2.9
+            ],
+            "size_ratio": 1.129,
+            "outline_ncc": 0.813,
+            "reason": "off by 0.7 mm (tol 1.7/2 mm); size x1.13 (tol +-15%/30%)"
           }
         },
         {
@@ -220,8 +269,8 @@
           "presence_score": 0.0,
           "shape_score": 0.993,
           "peer_score": 0.0,
-          "peer_oddness": 2.898,
-          "reason": "outline-like edges, but appearance differs from same-type parts (oddness 2.9)",
+          "peer_oddness": 3.278,
+          "reason": "outline-like edges, but appearance differs from same-type parts (oddness 3.3)",
           "cad_bbox_xywh": [
             1073,
             651,
@@ -245,7 +294,8 @@
             "size_px": 181.2026,
             "large": false,
             "work_area": 3685.0
-          }
+          },
+          "placement": null
         },
         {
           "name": "Bolts_M8_1",
@@ -255,8 +305,8 @@
           "presence_score": 0.0,
           "shape_score": 0.773,
           "peer_score": 0.0,
-          "peer_oddness": 2.66,
-          "reason": "outline-like edges, but appearance differs from same-type parts (oddness 2.7)",
+          "peer_oddness": 2.889,
+          "reason": "outline-like edges, but appearance differs from same-type parts (oddness 2.9)",
           "cad_bbox_xywh": [
             1767,
             659,
@@ -280,7 +330,8 @@
             "size_px": 179.7169,
             "large": false,
             "work_area": 3739.0
-          }
+          },
+          "placement": null
         },
         {
           "name": "Box",
@@ -315,7 +366,8 @@
             "size_px": 2264.6969,
             "large": true,
             "work_area": 511699.0
-          }
+          },
+          "placement": null
         }
       ],
       "not_visible_in_cad_view": [
@@ -440,10 +492,16 @@
           "raw_pixels": 0
         }
       ],
-      "runtime_s": 5.57,
+      "runtime_s": 3.77,
       "warnings": [
         "JSON key '0000_00.bmp' does not match mask file 'Mask_00_00.bmp' - assuming it describes this mask."
-      ]
+      ],
+      "placement_check": {
+        "note": "prototype; scale from Bolts_M8_4: 13 mm across flats = 115 px -> 0.1130 mm/px; position tol 1.7/2 mm, size tol 15%/30%",
+        "counts": {
+          "OK": 4
+        }
+      }
     }
   ],
   "warnings": [
