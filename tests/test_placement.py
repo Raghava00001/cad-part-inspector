@@ -109,3 +109,13 @@ def test_real_displaced_bolt_flagged_and_original_clean() -> None:
     assert moved["large_washer_1"] == MISPLACED
     orig = placement(analyse_image(model, DATA / "main" / "BG_00.png"))
     assert not {MISPLACED, WRONG_SIZE} & set(orig.values())
+
+
+def test_placement_json_is_not_a_parts_json_candidate(tmp_path: Path) -> None:
+    """Regression: with placement.json in the case folder, discovery warned about two parts-JSON
+    candidates (and would pick placement.json if it sorted first)."""
+    write_case(tmp_path)
+    (tmp_path / "placement.json").write_text(json.dumps({"position_tol": [4, 8]}), encoding="utf-8")
+    inputs = discover_case(tmp_path)
+    assert inputs.json_path.name != "placement.json"
+    assert not any("parts JSON" in w for w in inputs.warnings)

@@ -194,7 +194,8 @@ def discover_case(
     if parts_json:
         json_p = Path(parts_json)
     else:
-        js = sorted(f for f in files if f.suffix.lower() == ".json")
+        # placement.json holds the placement tolerances (partcheck/placement.py), not part names
+        js = sorted(f for f in files if f.suffix.lower() == ".json" and f.name.lower() != "placement.json")
         json_p = one(js, "parts JSON (*.json)")
     if real:
         real_ps = [Path(r) for r in real]
