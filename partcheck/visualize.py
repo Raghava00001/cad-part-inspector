@@ -72,20 +72,41 @@ def overlays(model: CaseModel, res: ImageResult) -> tuple[np.ndarray, np.ndarray
 
 
 def _draw_placement_flags(img: np.ndarray, items: list[tuple[int, PartResult, list[np.ndarray]]], lw: int) -> None:
-    """Magenta frame + label around parts the placement prototype flags."""
+    """Magenta frame + label around parts the placement prototype flags. Flagged parts whose frames
+    overlap (e.g. a nut and its washer) share one frame and one label, so labels never collide."""
     fs = max(0.6, img.shape[1] / 2600)
-    for _, pr, cs in items:
+    groups: list[list] = []  # [x0, y0, x1, y1, [numbers], {statuses}]
+    for idx, pr, cs in items:
         pl = pr.placement
         if pl is None or pl.status not in (MISPLACED, WRONG_SIZE) or not cs:
             continue
         x, y, w, h = cv2.boundingRect(np.vstack(cs))
         m = max(6, w // 6)
-        cv2.rectangle(img, (x - m, y - m), (x + w + m, y + h + m), FLAG, lw + 2, cv2.LINE_AA)
-        label = pl.status
+        box = [x - m, y - m, x + w + m, y + h + m, [idx], {pl.status}]
+        merged = True
+        while merged:
+            merged = False
+            for g in groups:
+                if box[0] <= g[2] and g[0] <= box[2] and box[1] <= g[3] and g[1] <= box[3]:
+                    groups.remove(g)
+                    box = [
+                        min(box[0], g[0]),
+                        min(box[1], g[1]),
+                        max(box[2], g[2]),
+                        max(box[3], g[3]),
+                        g[4] + box[4],
+                        g[5] | box[5],
+                    ]
+                    merged = True
+                    break
+        groups.append(box)
+    for x0, y0, x1, y1, nums, statuses in groups:
+        cv2.rectangle(img, (x0, y0), (x1, y1), FLAG, lw + 2, cv2.LINE_AA)
+        label = f"{' / '.join(sorted(statuses))} ({', '.join(str(n) for n in sorted(nums))})"
         (tw, th), _ = cv2.getTextSize(label, FONT, fs, 2)
-        ly = y + h + m + th + 10
-        cv2.rectangle(img, (x - m, ly - th - 6), (x - m + tw + 8, ly + 6), (255, 255, 255), -1)
-        cv2.putText(img, label, (x - m + 4, ly), FONT, fs, FLAG, 2, cv2.LINE_AA)
+        ly = y1 + th + 10
+        cv2.rectangle(img, (x0, ly - th - 6), (x0 + tw + 8, ly + 6), (255, 255, 255), -1)
+        cv2.putText(img, label, (x0 + 4, ly), FONT, fs, FLAG, 2, cv2.LINE_AA)
 
 
 def report(model: CaseModel, res: ImageResult, title: str, width: int = 2000) -> np.ndarray:
