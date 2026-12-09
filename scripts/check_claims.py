@@ -22,6 +22,34 @@ def pct(v: float | None) -> str:
     return "n/a" if v is None else f"{100 * v:.1f}%"
 
 
+SETS = (
+    ("real", "Provided photos (calibration set)"),
+    ("synthetic", "Synthetic v1 (held out at first; inspected during the upgrade work)"),
+    ("synthetic_v2", "Synthetic v2 (new held-out set, seed 2027; never tuned on)"),
+)
+
+
+def _variant_table(m: dict, key: str, title: str) -> list[str]:
+    rows = m.get(key, {})
+    if not rows:
+        return []
+    out = [
+        "",
+        title,
+        "",
+        "| Variant | Parts | Missing | Coverage | Accuracy on decided | ABSENT recall | "
+        "Missed (called PRESENT) | False alarms |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for k, s in rows.items():
+        out.append(
+            f"| {k} | {s['parts']} | {s['gt_absent']} | {pct(s['coverage'])} | {pct(s['accuracy_on_decided'])} | "
+            f"{pct(s['absent_recall'])} | {s['missed_absent_called_present']} | "
+            f"{s['false_alarms_present_called_absent']} |"
+        )
+    return out
+
+
 def render(m: dict) -> str:
     lines = [
         BEGIN,
@@ -31,8 +59,7 @@ def render(m: dict) -> str:
         "False alarms (present called ABSENT) |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
-    sets = (("real", "Provided photos (calibration set)"), ("synthetic", "Synthetic robustness set (held out)"))
-    for key, label in sets:
+    for key, label in SETS:
         if key not in m:
             continue
         s = m[key]
@@ -42,24 +69,37 @@ def render(m: dict) -> str:
             f"{pct(s['absent_caught_or_flagged'])} | {s['missed_absent_called_present']} | "
             f"{s['false_alarms_present_called_absent']} |"
         )
+    lines += _variant_table(m, "synthetic_v2_by_variant", "Synthetic v2 by variant family (5 photos each):")
+    lines += _variant_table(m, "synthetic_by_variant", "Synthetic v1 by variant (each on all 5 provided photos):")
     lines += [
         "",
-        "Synthetic set by variant (each variant applied to all 5 provided photos):",
+        "Placement check (Problem 2 prototype), on truly present parts that got a placement status. The only "
+        "displaced parts are the bolt washer and nut moved in `BG_00_TestImage2` (labels.json `displaced`), "
+        "and they stay displaced in every synthetic variant of that photo; a MISPLACED / WRONG_SIZE on any "
+        "other part is a false flag:",
         "",
-        "| Variant | Parts | Missing | Coverage | Accuracy on decided | ABSENT recall | "
-        "Missed (called PRESENT) | False alarms |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Set | Parts checked | Displaced parts checked | Displaced → MISPLACED | Displaced → UNCERTAIN | "
+        "In-place parts checked | False flags | False-flag rate | Photos with a false flag |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
-    for k, s in m.get("synthetic_by_variant", {}).items():
+    for key, label in SETS:
+        pl = m.get(key, {}).get("placement")
+        if not pl:
+            continue
         lines.append(
-            f"| {k} | {s['parts']} | {s['gt_absent']} | {pct(s['coverage'])} | {pct(s['accuracy_on_decided'])} | "
-            f"{pct(s['absent_recall'])} | {s['missed_absent_called_present']} | "
-            f"{s['false_alarms_present_called_absent']} |"
+            f"| {label.split(' (')[0]} | {pl['parts_checked']} | {pl['displaced_checked']} | "
+            f"{pl['displaced_flagged']} | {pl['displaced_uncertain']} | {pl['in_place_checked']} | "
+            f"{pl['false_flags']} | {pct(pl['false_flag_rate'])} | {pl['photos_with_false_flags']} of {pl['photos']} |"
         )
+    flags = m.get("placement_flags_real", [])
+    if flags:
+        lines += ["", "Placement flags on the provided photos:", ""]
+        for f in flags:
+            lines.append(f"* {f['case']} / `{f['image']}`: `{f['part']}` → {f['placement']}")
     rt = m["runtime_per_image_s"]
     lines += [
         "",
-        f"Runtime per photo (analysis only, CPU, {rt['n']} runs): mean **{rt['mean']} s**, "
+        f"Runtime per photo (analysis incl. placement check, CPU, {rt['n']} runs): mean **{rt['mean']} s**, "
         f"median {rt['median']} s, max {rt['max']} s.",
         "",
         END,
@@ -98,7 +138,8 @@ def main() -> int:
             for suffix in ("_report.png", "_result.json"):
                 if not (ROOT / "results" / case / f"{stem}{suffix}").exists():
                     problems.append(f"missing results/{case}/{stem}{suffix} (run `python main.py --all data`)")
-    for doc in ("docs/ARCHITECTURE.md", "docs/BUG_HUNT.md", "docs/LABELLING.md", "SUBMISSION.md", "DEFENSE_GUIDE.md"):
+    docs = ("docs/ARCHITECTURE.md", "docs/BUG_HUNT.md", "docs/LABELLING.md", "SUBMISSION.md", "DEFENSE_GUIDE.md")
+    for doc in docs:
         if not (ROOT / doc).exists():
             problems.append(f"missing {doc}")
     if problems:

@@ -244,7 +244,7 @@ def variants_v2(
 
 
 # ----------------------------------------------------------------- scoring
-def score(res: ImageResult, absent: set[str], ignore: set[str]) -> list[dict]:
+def score(res: ImageResult, absent: set[str], ignore: set[str], displaced: frozenset[str] = frozenset()) -> list[dict]:
     rows = []
     for p in res.parts:
         if p.region.name in ignore:
@@ -256,6 +256,7 @@ def score(res: ImageResult, absent: set[str], ignore: set[str]) -> list[dict]:
                 "pred": p.decision.status,
                 "confidence": p.decision.confidence,
                 "placement": None if p.placement is None else p.placement.status,
+                "gt_placement": "DISPLACED" if p.region.name in displaced - absent else "IN_PLACE",
             }
         )
     return rows
@@ -290,19 +291,40 @@ def metrics(rows: list[dict]) -> dict:
     }
 
 
-def placement_metrics(rows: list[dict]) -> dict:
-    """Problem 2 prototype. Nothing is displaced in the synthetic sets (whole-image warps
-    move every part together), so any MISPLACED / WRONG_SIZE there is a false flag."""
-    checked = [r for r in rows if r.get("placement") is not None]
+FLAGS = ("MISPLACED", "WRONG_SIZE")
+
+
+def placement_metrics(runs: list[dict]) -> dict:
+    """Problem 2 prototype, scored against labels.json 'displaced'. The only displaced parts are the
+    bolt pasted back moved in main/BG_00_TestImage2 (and every synthetic variant of that photo);
+    whole-image warps move every part together, so a flag on any other part is a false flag."""
+    # only truly present parts: a missing part wrongly called PRESENT is a presence error, scored there
+    rows = [r for run in runs for r in run["rows"] if r.get("placement") is not None and r["gt"] == PRESENT]
     counts: dict[str, int] = {}
-    for r in checked:
+    for r in rows:
         counts[r["placement"]] = counts.get(r["placement"], 0) + 1
-    flags = counts.get("MISPLACED", 0) + counts.get("WRONG_SIZE", 0)
+    moved = [r for r in rows if r.get("gt_placement") == "DISPLACED"]
+    still = [r for r in rows if r.get("gt_placement") != "DISPLACED"]
+    false_flags = [r for r in still if r["placement"] in FLAGS]
+    photos_ff = sum(
+        1
+        for run in runs
+        if any(
+            r["gt"] == PRESENT and r.get("gt_placement") != "DISPLACED" and r.get("placement") in FLAGS
+            for r in run["rows"]
+        )
+    )
     return {
-        "parts_checked": len(checked),
+        "parts_checked": len(rows),
         "status_counts": dict(sorted(counts.items())),
-        "flagged_misplaced_or_wrong_size": flags,
-        "flag_rate": round(flags / len(checked), 4) if checked else None,
+        "displaced_checked": len(moved),
+        "displaced_flagged": sum(1 for r in moved if r["placement"] in FLAGS),
+        "displaced_uncertain": sum(1 for r in moved if r["placement"] == "UNCERTAIN"),
+        "in_place_checked": len(still),
+        "false_flags": len(false_flags),
+        "false_flag_rate": round(len(false_flags) / len(still), 4) if still else None,
+        "photos": len(runs),
+        "photos_with_false_flags": photos_ff,
     }
 
 
@@ -378,8 +400,9 @@ def main() -> int:
         res: ImageResult,
         absent: set[str],
         ignore: set[str],
+        displaced: frozenset[str] = frozenset(),
     ) -> None:
-        rows = score(res, absent, ignore)
+        rows = score(res, absent, ignore, displaced)
         times.append(res.runtime_s)
         runs.append(
             {
@@ -418,10 +441,11 @@ def main() -> int:
         model = CaseModel(discover_case(a.data / case))
         for img, lab in imgs.items():
             absent, ignore = set(lab["absent"]), set(lab.get("ignore", []))
+            displaced = frozenset(lab.get("displaced", []))
             path = a.data / case / img
             photo_idx += 1
             res = analyse_image(model, path)
-            record("real", "original", case, img, model, res, absent, ignore)
+            record("real", "original", case, img, model, res, absent, ignore, displaced)
             print(f"[real] {case}/{img}: {res.counts()}  {res.runtime_s:.1f}s", flush=True)
             if sets == {"real"}:
                 continue
@@ -436,7 +460,7 @@ def main() -> int:
                 for vname, im, ab in variants:
                     cv2.imwrite(str(tmp), im)
                     r2 = analyse_image(model, tmp)
-                    record(set_name, vname, case, img, model, r2, ab, ignore)
+                    record(set_name, vname, case, img, model, r2, ab, ignore, displaced)
                     print(f"   [{set_name}] {vname:<40} {r2.counts()}  {r2.runtime_s:.1f}s", flush=True)
             tmp.unlink(missing_ok=True)
 
@@ -446,7 +470,7 @@ def main() -> int:
         if rows:
             out[set_name] = metrics(rows)
             out[set_name]["images"] = sum(1 for run in runs if run["set"] == set_name)
-            out[set_name]["placement"] = placement_metrics(rows)
+            out[set_name]["placement"] = placement_metrics([run for run in runs if run["set"] == set_name])
     for set_name in ("synthetic", "synthetic_v2"):
         per_variant: dict[str, list[dict]] = {}
         for run in runs:

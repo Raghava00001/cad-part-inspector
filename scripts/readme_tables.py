@@ -1,4 +1,4 @@
-"""Print the per-photo and position tables for the README from results/<case>/*_result.json.
+"""Print the per-photo and placement tables for the README from results/<case>/*_result.json.
 
     python main.py --all data
     python scripts/readme_tables.py
@@ -50,19 +50,39 @@ def main() -> None:
             )
 
     print()
-    base = {p["name"]: p for p in results[("main", "BG_00")]["parts"]}
-    moved = {p["name"]: p for p in results[("main", "BG_00_TestImage2")]["parts"]}
-    print("| Part | Offset in `BG_00` (px, x/y) | Offset in `BG_00_TestImage2` (px, x/y) | Change (px) |")
-    print("|---|---|---|---|")
-    rows = []
-    for n, p in moved.items():
-        if n not in base or p["status"] != "PRESENT" or base[n]["status"] != "PRESENT":
-            continue
-        a, b = base[n]["offset_px"], p["offset_px"]
-        d = ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
-        rows.append((d, n, a, b))
-    for d, n, a, b in sorted(rows, reverse=True)[:5]:
-        print(f"| {short(n)} | ({a[0]:+.0f}, {a[1]:+.0f}) | ({b[0]:+.0f}, {b[1]:+.0f}) | {d:.1f} |")
+    print(
+        "| Case / photo | Placement checked | OK | UNCERTAIN | MISPLACED | WRONG_SIZE | "
+        "Flagged parts (residual, size ratio) |"
+    )
+    print("|---|---|---|---|---|---|---|")
+    for (case, stem), r in results.items():
+        pl = [p for p in r["parts"] if p.get("placement")]
+        cnt = {
+            s: sum(1 for p in pl if p["placement"]["status"] == s)
+            for s in ("OK", "UNCERTAIN", "MISPLACED", "WRONG_SIZE")
+        }
+        flagged = []
+        for p in pl:
+            q = p["placement"]
+            if q["status"] == "OK":
+                continue
+            mm = f" = {q['residual_mm']:.2f} mm" if q.get("residual_mm") is not None else ""
+            flagged.append(f"{short(p['name'])} {q['status']} ({q['residual_px']:.1f} px{mm}, x{q['size_ratio']:.3f})")
+        print(
+            f"| {case} / `{stem}.png` | {len(pl)} | {cnt['OK']} | {cnt['UNCERTAIN']} | {cnt['MISPLACED']} | "
+            f"{cnt['WRONG_SIZE']} | {'; '.join(flagged) or 'none'} |"
+        )
+    print()
+    worst = []
+    for (case, stem), r in results.items():
+        for p in r["parts"]:
+            q = p.get("placement")
+            if q and not (case == "main" and stem == "BG_00_TestImage2" and q["status"] == "MISPLACED"):
+                worst.append((q["residual_px"], abs(q["size_ratio"] - 1), case, stem, p["name"]))
+    top = max(worst)
+    print(f"Largest residual among the other parts: {top[0]:.1f} px ({top[4]} in {top[2]}/{top[3]})")
+    w = max(worst, key=lambda x: x[1])
+    print(f"Largest size deviation among them: {w[1]:.3f} ({w[4]} in {w[2]}/{w[3]})")
 
 
 if __name__ == "__main__":

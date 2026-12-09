@@ -1,5 +1,5 @@
 {
-  "_doc": "Ground truth for the provided photos, made by visual inspection (reasoning in docs/LABELLING.md). Every part visible in the CAD mask is 'present' unless listed under 'absent'. 'ignore' = excluded from metrics.",
+  "_doc": "Ground truth for the provided photos, made by visual inspection (reasoning in docs/LABELLING.md). Every part visible in the CAD mask is 'present' unless listed under 'absent'. 'ignore' = excluded from metrics. 'displaced' = present but moved from its CAD position (ground truth for the placement prototype; every other present part is in place).",
   "cases": {
     "main": {
       "BG_00.png": {"absent": ["hex nut style 1 gradeab_iso-7_BRep_1.003"], "ignore": []},
@@ -7,7 +7,11 @@
         "absent": ["large_washer_1", "hex nut style 1 gradeab_iso-7_BRep_1.021", "hex nut style 1 gradeab_iso-7_BRep_1.003"],
         "ignore": []
       },
-      "BG_00_TestImage2.png": {"absent": ["hex nut style 1 gradeab_iso-7_BRep_1.003"], "ignore": []},
+      "BG_00_TestImage2.png": {
+        "absent": ["hex nut style 1 gradeab_iso-7_BRep_1.003"],
+        "ignore": [],
+        "displaced": ["large_washer_1", "hex nut style 1 gradeab_iso-7_BRep_1.021"]
+      },
       "BG_00_TestImage3.png": {
         "absent": ["hex nut style 1 gradeab_iso-7_BRep_1.017", "hex nut style 1 gradeab_iso-7_BRep_1.003"],
         "ignore": []
