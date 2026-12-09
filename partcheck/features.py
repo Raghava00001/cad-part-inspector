@@ -27,6 +27,7 @@ import numpy as np
 from .mask import PartRegion
 
 WORK_LONG_SIDE = 1600
+DESC_MEDIAN = 5  # median-filter size (work-scale px) for the appearance descriptor
 DESC_BLOCKS = (16, 16, 8, 8)  # grey hist, a*b* hist, gradient hist, radial profile
 DESC_LEN = sum(DESC_BLOCKS)
 
@@ -72,6 +73,18 @@ def _p99(g: np.ndarray) -> float:
     return float(np.percentile(cv2.magnitude(gx, gy), 99)) + 1e-6
 
 
+def _subpixel(res: np.ndarray, iy: int, ix: int) -> tuple[float, float]:
+    """Parabolic interpolation of a correlation peak (offset in [-0.5, 0.5] per axis)."""
+
+    def para(a: float, b: float, c: float) -> float:
+        d = a - 2 * b + c
+        return 0.0 if abs(d) < 1e-9 else float(np.clip(0.5 * (a - c) / d, -0.5, 0.5))
+
+    fx = para(res[iy, ix - 1], res[iy, ix], res[iy, ix + 1]) if 0 < ix < res.shape[1] - 1 else 0.0
+    fy = para(res[iy - 1, ix], res[iy, ix], res[iy + 1, ix]) if 0 < iy < res.shape[0] - 1 else 0.0
+    return fx, fy
+
+
 class FeatureExtractor:
     """Precomputes the working-scale representations of render and photo once."""
 
@@ -79,16 +92,28 @@ class FeatureExtractor:
     ROTATIONS: tuple[float, ...] = (0.0, -10.0, 10.0, -20.0, 20.0, -30.0)
     SCALES: tuple[float, ...] = (1.0, 0.9, 1.1)
 
-    def __init__(self, cad: np.ndarray, real_aligned: np.ndarray) -> None:
+    def __init__(self, cad: np.ndarray, real_aligned: np.ndarray, cache: dict | None = None) -> None:
+        """``cache``: a dict kept per CAD case (CaseModel.cache). Everything derived from the
+        CAD alone (work image, part masks, templates) is stored there and reused for the
+        next photo of the same case - exact, the results do not change."""
         if cad.shape[:2] != real_aligned.shape[:2]:
             raise ValueError("FeatureExtractor expects the photo already warped onto the CAD frame")
         h, w = cad.shape[:2]
         self.s = min(1.0, WORK_LONG_SIDE / max(h, w))
-        self.cad = self._gray(cad)
+        self.cache = {} if cache is None else cache
+        if "cad_gray" not in self.cache:
+            self.cache["cad_gray"] = self._gray(cad)
+        self.cad = self.cache["cad_gray"]
         self.real = self._gray(real_aligned)
-        self.cad_p99 = _p99(self.cad)
+        if "cad_p99" not in self.cache:
+            self.cache["cad_p99"] = _p99(self.cad)
+        self.cad_p99 = self.cache["cad_p99"]
         self.real_or = _orient_field(self.real, _p99(self.real))
         self.real_lab = self._lab(real_aligned)
+        # appearance descriptor images, median-filtered: sensor noise and JPEG blocks
+        # otherwise flip grey pixels across the a*/b* = 128 bin edge at random
+        self.desc_grey = cv2.medianBlur(np.clip(self.real, 0, 255).astype(np.uint8), DESC_MEDIAN)
+        self.desc_lab = cv2.medianBlur(self.real_lab, DESC_MEDIAN)
         # a grey-scale photo has (almost) no chroma variation
         self.grey = float(self.real_lab[..., 1].std() + self.real_lab[..., 2].std()) < 2.0
         gx = cv2.Sobel(self.real, cv2.CV_32F, 1, 0, ksize=3)
@@ -112,8 +137,20 @@ class FeatureExtractor:
         return cv2.cvtColor(self._resize(c), cv2.COLOR_BGR2LAB)
 
     def work_mask(self, region: PartRegion) -> np.ndarray:
-        m = self._resize(region.mask.astype(np.uint8))
-        return m > 0
+        key = ("mask", region.stencil, region.name)
+        if key not in self.cache:
+            self.cache[key] = self._resize(region.mask.astype(np.uint8)) > 0
+        return self.cache[key]
+
+    def _template_cached(
+        self, key: tuple, m: np.ndarray, c: tuple[float, float], rot: float, sc: float, win: tuple[int, int, int, int]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
+        """``_template`` + its 'has structure' flag, memoised per (part, rotation, scale)."""
+        k = ("tmpl", *key, round(rot, 3), round(sc, 3))
+        if k not in self.cache:
+            tmpl, tfull, tband = self._template(m, c, rot, sc, win)
+            self.cache[k] = (tmpl, tfull, tband, bool(tmpl.std() >= 1e-4))
+        return self.cache[k]
 
     # ------------------------------------------------------------ helpers
     def _template(
@@ -150,9 +187,9 @@ class FeatureExtractor:
         if m.sum() < 10:
             return np.zeros(DESC_LEN, np.float32)
         ys, xs = np.nonzero(m)
-        grey = np.clip(self.real[ys, xs], 0, 255)
+        grey = self.desc_grey[ys, xs].astype(np.float32)
         h_l = np.histogram(grey, bins=16, range=(0, 256))[0].astype(np.float32)
-        ab = self.real_lab[ys, xs, 1:].astype(np.float32)
+        ab = self.desc_lab[ys, xs, 1:].astype(np.float32)
         h_ab = np.histogram2d(ab[:, 0], ab[:, 1], bins=4, range=((0, 256), (0, 256)))[0].ravel().astype(np.float32)
         gm = self.real_grad[ys, xs]
         h_g = np.histogram(np.clip(gm, 0, 0.999), bins=8, range=(0, 1))[0].astype(np.float32)
@@ -162,10 +199,64 @@ class FeatureExtractor:
         prof = prof / (prof.sum() + 1e-6)
         return np.concatenate([h / max(1.0, float(h.sum())) for h in (h_l, h_ab, h_g)] + [prof]).astype(np.float32)
 
+    # ------------------------------------------------------------ placement (Problem 2 prototype)
+    FINE_SCALES: tuple[float, ...] = tuple(round(0.80 + 0.02 * i, 2) for i in range(21))  # 0.80 .. 1.20
+    FINE_ROT_STEPS: tuple[float, ...] = (-5.0, 0.0, 5.0)
+
+    def refine_pose(self, region: PartRegion, f: PartFeatures) -> tuple[float, float, float, float]:
+        """Finer local pose for a part already found: (dx, dy) in full-res px with
+        sub-pixel peak interpolation, relative scale (0.80..1.20, final step 0.02) and
+        the outline NCC at that pose. Searches only +-4 work px around the coarse match."""
+        m = self.work_mask(region)
+        ckey = (region.stencil, region.name)  # cache key (CAD-side, per part)
+        hh, ww = m.shape
+        x, y, bw, bh = (int(round(v * self.s)) for v in region.bbox)
+        bw, bh = max(bw, 1), max(bh, 1)
+        pad = max(3, int(0.12 * max(bw, bh)))
+        tx0, ty0 = max(0, x - pad), max(0, y - pad)
+        tx1, ty1 = min(ww, x + bw + pad), min(hh, y + bh + pad)
+        cdx, cdy = int(round(f.dx * self.s)), int(round(f.dy * self.s))
+        rr = 4
+        sx0, sy0 = max(0, tx0 + cdx - rr), max(0, ty0 + cdy - rr)
+        sx1, sy1 = min(ww, tx1 + cdx + rr), min(hh, ty1 + cdy + rr)
+        search = self.real_or[sy0:sy1, sx0:sx1]
+        cx, cy = x + bw / 2.0, y + bh / 2.0
+        best = (-2.0, float(cdx), float(cdy), 1.0)
+
+        def try_pose(sc: float, rot: float) -> None:
+            nonlocal best
+            tmpl, _, tband, ok = self._template_cached(ckey, m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
+            if not ok or tband.sum() < 12:
+                return
+            if search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
+                return
+            res = cv2.matchTemplate(
+                search, tmpl, cv2.TM_CCOEFF_NORMED, mask=np.dstack([tband, tband]).astype(np.float32)
+            )
+            res = np.nan_to_num(res, nan=-1.0, posinf=-1.0, neginf=-1.0)
+            iy, ix = np.unravel_index(int(np.argmax(res)), res.shape)
+            v = float(res[iy, ix])
+            if v > best[0]:
+                fx_, fy_ = _subpixel(res, iy, ix)
+                best = (v, sx0 + ix + fx_ - tx0, sy0 + iy + fy_ - ty0, sc)
+
+        # coarse-to-fine: scale in 0.04 steps at the coarse rotation, then +-0.02 and +-5 deg
+        for sc in self.FINE_SCALES[::2]:
+            try_pose(sc, f.rot_deg)
+        sc0 = best[3]
+        for sc in (sc0 - 0.02, sc0, sc0 + 0.02):
+            for drot in self.FINE_ROT_STEPS:
+                if (sc == sc0 and drot == 0.0) or not 0.79 < sc < 1.21:
+                    continue
+                try_pose(round(sc, 2), f.rot_deg + drot)
+        ncc, dx, dy, sc = best
+        return dx / self.s, dy / self.s, sc, ncc
+
     # ------------------------------------------------------------ main entry
     def compute(self, region: PartRegion, search_scale: float = 1.0) -> PartFeatures:
         """``search_scale`` widens the local search (used when global alignment is weak)."""
         m = self.work_mask(region)
+        ckey = (region.stencil, region.name)  # cache key (CAD-side, per part)
         hh, ww = m.shape
         x, y, bw, bh = (int(round(v * self.s)) for v in region.bbox)
         bw, bh = max(bw, 1), max(bh, 1)
@@ -190,8 +281,8 @@ class FeatureExtractor:
         struct0 = -1.0
         for sc in scales:
             for rot in rots:
-                tmpl, tfull, tband = self._template(m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
-                if tmpl.std() < 1e-4 or search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
+                tmpl, tfull, tband, ok = self._template_cached(ckey, m, (cx, cy), rot, sc, (tx0, ty0, tx1, ty1))
+                if not ok or search.shape[0] < tmpl.shape[0] or search.shape[1] < tmpl.shape[1]:
                     continue
                 for key, mk in (("full", tfull), ("outline", tband)):
                     if mk.sum() < 12:

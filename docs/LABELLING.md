@@ -17,6 +17,12 @@ Parts visible per case: main 14 of 32 JSON entries, testcase2 8 of 32. The remai
 behind other parts in that CAD view. Some have a few anti-aliasing pixels in the raw mask; see bug #1 in
 `docs/BUG_HUNT.md`.
 
+**Placement labels (added with the Problem 2 prototype).** `BG_00_TestImage2.png` also lists
+`displaced: [large_washer_1, hex nut … 1.021]`: the washer and nut of the bolt that was pasted back
+off position. Every other present part in every photo is taken as in place. This is the only displaced
+example in the data, and synthetic variants of that photo inherit it.
+
 **Caveat:** the decision thresholds were chosen while looking at these same photos, so results on them
-are a *calibration* score, not an unbiased test. The synthetic robustness set (`scripts/evaluate.py`) was
-generated afterwards and never used to choose a threshold.
+are a *calibration* score, not an unbiased test. The synthetic sets (`scripts/evaluate.py`) were
+generated afterwards and never used to choose a threshold; see the README for which set was held out
+when.

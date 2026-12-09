@@ -102,28 +102,47 @@ synthetic-to-real route needs no manual annotation to get started.
 
 * **Station:** fixed camera on a rigid mount with diffuse lighting, plus marker plate on the fixture.
   Calibrate once per shift (checkerboard) and verify each run with the markers.
-* **Compute:** one CPU box is enough for the classical path (Problem 1 runs in ~9 s per 12 MP photo
-  on a laptop CPU, see README; downscaling and parallelising per part would cut that). A small GPU
+* **Compute:** one CPU box is enough for the classical path (Problem 1 plus the placement prototype runs
+  in ~5–6 s per 12 MP photo on a laptop CPU, see README; parallelising per part would cut that). A small GPU
   helps once learned models are in.
 * **Interfaces:** CLI/REST `POST /inspect {photo, assembly_id}` → JSON + overlay. CAD renders and part
   trees are cached per assembly revision.
 * **Monitoring:** UNCERTAIN rate, FAIL rate per part, alignment score distribution. A rising
   UNCERTAIN rate usually means lighting or the camera moved.
 
-## 5. What the Problem 1 code already contributes
+## 5. What the code already contributes (including a working 2-D prototype)
 
 * `align.py`: global CAD→photo registration (2-D homography by ECC on gradient images). This is the
   starting point for step 1 and the fallback when no markers are visible.
-* `features.py`: per-part local search over shift, in-plane rotation and scale. Each result JSON
-  already reports `offset_px`, `offset_rel` (offset ÷ part size), `rot_deg` and `scale` for every
-  part. These are the raw 2-D measurements of steps 4 and 5, before metric conversion.
+* `features.py`: per-part local search over shift, in-plane rotation and scale, and (since the
+  upgrade) `refine_pose`, a finer search (scale 0.80–1.20, ±5°, sub-pixel peak) for each PRESENT part.
+* `placement.py` **(working prototype of steps 4–6, in 2-D):**
+  * removes the smooth leftover misregistration shared by all parts with a robust affine fit
+    (least-median-of-squares over all triples of parts, then Tukey-weighted least squares;
+    median shift for 3–5 parts);
+  * what is left is each part's *residual* offset; size is the part's scale ÷ the photo's median scale;
+  * OK / MISPLACED / WRONG_SIZE / UNCERTAIN against tolerances in an optional `placement.json` per
+    case, in px, or in mm when a scale reference is given (TestCase2: an M8 bolt head, 13 mm across
+    flats);
+  * results go into the result JSON (`placement` per part) and the report image.
 * `decide.py`: three-way decision with an explicit "don't know" state, the same philosophy as
   PASS / FAIL / REVIEW.
 
-In the sample data, the top-right bolt of `BG_00_TestImage2.png` was digitally moved. The README
-("Position signal") shows how the reported offset of that bolt differs from the original photo.
-That is the kind of signal step 6 would turn into a tolerance decision once pixels are converted
-to millimetres.
+In the sample data, the top-right bolt of `BG_00_TestImage2.png` was digitally moved. The prototype
+flags its washer and nut as MISPLACED; the README (Problem 2 prototype section) has the measured
+residuals and tolerances.
+
+**What the prototype is not.** It is the 2-D, single-view version of steps 4–6. It has no camera
+calibration and no 6-DoF pose, so:
+* parts at a different depth than the rest show parallax (`M8_nuts_3` on the main case is UNCERTAIN
+  in every photo);
+* the global homography (8 DoF) can absorb part of a genuine move in a sparse scene;
+* mm values are only valid at the depth of the reference part;
+* the tolerances were chosen by looking at the unmodified parts of the 5 photos, with one real
+  displaced example, so they are a calibration, not a validated spec.
+
+The full design above (calibrated camera, 6-DoF pose from markers or the CAD, per-part 3-D pose,
+tolerances from PMI) removes these limits.
 
 ## 6. Assumptions and open questions
 

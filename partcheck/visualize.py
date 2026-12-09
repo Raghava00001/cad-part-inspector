@@ -7,9 +7,12 @@ import numpy as np
 
 from .decide import ABSENT, PRESENT, UNCERTAIN
 from .pipeline import CaseModel, ImageResult, PartResult
+from .placement import MISPLACED, OK, WRONG_SIZE
 
 COLORS = {PRESENT: (60, 200, 60), ABSENT: (40, 40, 235), UNCERTAIN: (0, 170, 255)}  # BGR
 FONT = cv2.FONT_HERSHEY_SIMPLEX
+FLAG = (200, 0, 200)  # magenta: placement flag (Problem 2 prototype)
+PLACEMENT_COLORS = {OK: (60, 160, 60), MISPLACED: FLAG, WRONG_SIZE: FLAG}
 
 
 def _contours(mask: np.ndarray) -> list[np.ndarray]:
@@ -63,7 +66,47 @@ def overlays(model: CaseModel, res: ImageResult) -> tuple[np.ndarray, np.ndarray
         # present -> draw where it was found; absent/uncertain -> where it should be
         dx, dy = (f.dx, f.dy) if pr.decision.status == PRESENT else (0.0, 0.0)
         real_items.append((i, pr, _to_real(cs, res.alignment.H, dx, dy)))
-    return _draw_parts(model.cad.copy(), cad_items, lw), _draw_parts(res.real_image.copy(), real_items, lw)
+    real_o = _draw_parts(res.real_image.copy(), real_items, lw)
+    _draw_placement_flags(real_o, real_items, lw)
+    return _draw_parts(model.cad.copy(), cad_items, lw), real_o
+
+
+def _draw_placement_flags(img: np.ndarray, items: list[tuple[int, PartResult, list[np.ndarray]]], lw: int) -> None:
+    """Magenta frame + label around parts the placement prototype flags. Flagged parts whose frames
+    overlap (e.g. a nut and its washer) share one frame and one label, so labels never collide."""
+    fs = max(0.6, img.shape[1] / 2600)
+    groups: list[list] = []  # [x0, y0, x1, y1, [numbers], {statuses}]
+    for idx, pr, cs in items:
+        pl = pr.placement
+        if pl is None or pl.status not in (MISPLACED, WRONG_SIZE) or not cs:
+            continue
+        x, y, w, h = cv2.boundingRect(np.vstack(cs))
+        m = max(6, w // 6)
+        box = [x - m, y - m, x + w + m, y + h + m, [idx], {pl.status}]
+        merged = True
+        while merged:
+            merged = False
+            for g in groups:
+                if box[0] <= g[2] and g[0] <= box[2] and box[1] <= g[3] and g[1] <= box[3]:
+                    groups.remove(g)
+                    box = [
+                        min(box[0], g[0]),
+                        min(box[1], g[1]),
+                        max(box[2], g[2]),
+                        max(box[3], g[3]),
+                        g[4] + box[4],
+                        g[5] | box[5],
+                    ]
+                    merged = True
+                    break
+        groups.append(box)
+    for x0, y0, x1, y1, nums, statuses in groups:
+        cv2.rectangle(img, (x0, y0), (x1, y1), FLAG, lw + 2, cv2.LINE_AA)
+        label = f"{' / '.join(sorted(statuses))} ({', '.join(str(n) for n in sorted(nums))})"
+        (tw, th), _ = cv2.getTextSize(label, FONT, fs, 2)
+        ly = y1 + th + 10
+        cv2.rectangle(img, (x0, ly - th - 6), (x0 + tw + 8, ly + 6), (255, 255, 255), -1)
+        cv2.putText(img, label, (x0 + 4, ly), FONT, fs, FLAG, 2, cv2.LINE_AA)
 
 
 def report(model: CaseModel, res: ImageResult, title: str, width: int = 2000) -> np.ndarray:
@@ -78,16 +121,22 @@ def report(model: CaseModel, res: ImageResult, title: str, width: int = 2000) ->
         ]
     )
     c = res.counts()
-    header = np.full((110, width, 3), 255, np.uint8)
+    header = np.full((136, width, 3), 255, np.uint8)
     cv2.putText(header, title, (16, 40), FONT, 1.0, (30, 30, 30), 2, cv2.LINE_AA)
     summary = (
         f"PRESENT {c[PRESENT]}   ABSENT {c[ABSENT]}   UNCERTAIN {c[UNCERTAIN]}   "
         f"not visible in this CAD view {c['NOT_VISIBLE_IN_CAD_VIEW']}   |   alignment {res.alignment.method} "
         f"(ECC {res.alignment.score:.2f})   |   {res.runtime_s:.1f}s"
     )
+    pc = res.placement_counts()
+    place_line = (
+        "Placement check (Problem 2 prototype): " + ", ".join(f"{k} {v}" for k, v in sorted(pc.items())) if pc else ""
+    )
     cv2.putText(header, summary, (16, 80), FONT, 0.65, (60, 60, 60), 1, cv2.LINE_AA)
-    cv2.putText(header, "CAD render", (16, 104), FONT, 0.6, (120, 120, 120), 1, cv2.LINE_AA)
-    cv2.putText(header, "Real photo", (half + 16, 104), FONT, 0.6, (120, 120, 120), 1, cv2.LINE_AA)
+    if place_line:
+        cv2.putText(header, place_line, (16, 106), FONT, 0.6, FLAG, 1, cv2.LINE_AA)
+    cv2.putText(header, "CAD render", (16, 130), FONT, 0.6, (120, 120, 120), 1, cv2.LINE_AA)
+    cv2.putText(header, "Real photo", (half + 16, 130), FONT, 0.6, (120, 120, 120), 1, cv2.LINE_AA)
 
     rows = [(i, pr) for i, pr in enumerate(res.parts, 1)]
     row_h, cols = 30, 2
@@ -106,7 +155,14 @@ def report(model: CaseModel, res: ImageResult, title: str, width: int = 2000) ->
         name = pr.region.name if len(pr.region.name) <= 34 else pr.region.name[:15] + ".." + pr.region.name[-17:]
         conf = f"{pr.decision.confidence:.2f}" if st != UNCERTAIN else " -- "
         cv2.putText(table, f"{i:>2} {name}", (x0 + 30, y0), FONT, 0.55, (30, 30, 30), 1, cv2.LINE_AA)
-        cv2.putText(table, f"{st:<9} {conf}", (x0 + 560, y0), FONT, 0.55, COLORS[st], 2, cv2.LINE_AA)
+        cv2.putText(table, f"{st:<9} {conf}", (x0 + 520, y0), FONT, 0.55, COLORS[st], 2, cv2.LINE_AA)
+        pl = pr.placement
+        if pl is not None:
+            ptxt = pl.status if pl.status != "UNCERTAIN" else "PLACE?"
+            col = PLACEMENT_COLORS.get(pl.status, COLORS[UNCERTAIN])
+            cv2.putText(table, ptxt, (x0 + 720, y0), FONT, 0.5, col, 2 if pl.status != OK else 1, cv2.LINE_AA)
+            detail = f"{pl.residual_px:.0f}px x{pl.size_ratio:.2f}"
+            cv2.putText(table, detail, (x0 + 845, y0), FONT, 0.42, (110, 110, 110), 1, cv2.LINE_AA)
     y = 40 + per_col * row_h + 6
     for line in hidden_lines:
         cv2.putText(table, line, (16, y), FONT, 0.5, (110, 110, 110), 1, cv2.LINE_AA)
@@ -121,6 +177,17 @@ def report(model: CaseModel, res: ImageResult, title: str, width: int = 2000) ->
         cv2.rectangle(table, (x, legend_y - 14), (x + 18, legend_y + 2), COLORS[st], -1)
         cv2.putText(table, txt, (x + 26, legend_y), FONT, 0.55, (60, 60, 60), 1, cv2.LINE_AA)
         x += 360
+    cv2.rectangle(table, (x, legend_y - 14), (x + 18, legend_y + 2), FLAG, 2)
+    cv2.putText(
+        table,
+        "placement flag (Problem 2 prototype; PLACE? = between tolerances)",
+        (x + 26, legend_y),
+        FONT,
+        0.5,
+        (60, 60, 60),
+        1,
+        cv2.LINE_AA,
+    )
     return np.vstack([header, top, table])
 
 

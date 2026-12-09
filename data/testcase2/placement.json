@@ -1,0 +1,6 @@
+{
+  "_doc": "Problem 2 prototype tolerances for this case. Scale reference: an ISO 4017 M8 hex bolt head is 13 mm across flats; with it the position tolerances are in mm (at the depth of the plate bolts).",
+  "position_tol": [1.7, 2.0],
+  "size_tol": [0.15, 0.30],
+  "scale_reference": {"part": "Bolts_M8_4", "across_flats_mm": 13.0}
+}

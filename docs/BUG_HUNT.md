@@ -69,6 +69,43 @@ UNCERTAIN) for usable but odd input. A raw traceback or a confident wrong answer
 * **Tests:** `tests/test_pipeline.py::test_cli_unicode_path_on_cp1252_console` (subprocess with
   `PYTHONIOENCODING=cp1252`, the exact failing setup) and `::test_cli_unicode_case_dir`.
 
+### #5: CAD-side cache gave parts each other's templates (found during upgrade 4)
+* **Repro:** the first version of the per-case cache in `features.py` built a cache key named `key`,
+  and a loop further down in the same function reused `key` as its loop variable. After the first
+  match, every part stored and read its templates under the key `'outline'`, so parts were scored
+  against each other's templates (on the real data, washers were matched with nut outlines).
+* **Why the first test missed it:** that test compared a cached run with an uncached run for *exact*
+  equality. It failed for an unrelated reason (OpenCV SIMD reductions differ in the last digit between
+  calls: `struct_at_zero` 0.6204 vs 0.6203), so it was flaky rather than pointing at the bug.
+* **Fix:** the cache key is now `ckey`, and nothing else in the function uses that name.
+* **Tests:** `tests/test_pipeline.py::test_cad_cache_keys_are_per_part` (structural: every cached
+  template key carries its own part name; verified to fail with the bug put back) and
+  `::test_cad_cache_gives_same_result` (same statuses; scores equal within 1e-3).
+
+### #6: placement check was not deterministic (found during upgrade 3)
+* **Repro:** running the same photo twice in two processes could flip one part between OK and
+  UNCERTAIN. Three sources were found, one after the other:
+  1. `cv2.estimateAffine2D` with RANSAC draws random samples.
+  2. With RANSAC replaced by an exhaustive least-median-of-squares search over point triples, near-ties
+     between triples still flipped, because the ECC homography itself varies by ~5e-5 between processes
+     (OpenCV threading).
+  3. The fine scale search in `refine_pose` uses multi-threaded `matchTemplate`; near-equal scales
+     swapped places between runs.
+* **Fix:** deterministic LMedS over all triples, then a Tukey-weighted least-squares refinement
+  (IRLS), which is a smooth function of the points and so does not flip on tiny changes; the
+  placement refinement runs with `cv2.setNumThreads(1)` and restores the previous setting.
+* **Tests:** `tests/test_placement.py` checks the statuses on the real photos (TestImage2 bolt washer
+  MISPLACED, the original photo free of MISPLACED / WRONG_SIZE) in every CI run.
+
+### #7: `placement.json` was treated as a candidate parts JSON (found in the final run)
+* **Repro:** `python main.py --case data/testcase2` after upgrade 3 printed "Several parts JSON
+  (*.json) candidates, using 0000.json: ['0000.json', 'placement.json']". The right file was used only
+  because `0000.json` sorts first; a case with a parts JSON named e.g. `x_PartNamesToPixelMap.json`
+  would have picked `placement.json`.
+* **Fix:** `io.discover_case` skips `placement.json` when looking for the parts JSON.
+* **Test:** `tests/test_placement.py::test_placement_json_is_not_a_parts_json_candidate` (fails
+  without the fix).
+
 ## Design issues found during development (not input bugs, but they changed the method)
 
 * **The CAD render's colours carry no meaning.** TestCase2's render uses false colours (pink plate,
